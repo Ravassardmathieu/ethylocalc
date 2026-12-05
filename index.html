@@ -2,10 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#020617" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -45,42 +42,15 @@
         display: flex; align-items: center; justify-content: center; font-size: 17px;
       }
       .header-actions { display: flex; align-items: center; gap: 6px; }
-      .local-pill {
-        font-size: 10.5px; font-weight: 600; color: var(--muted);
-        border: 1px solid var(--border); background: #0f172a;
-        padding: 5px 9px; border-radius: 999px;
-      }
-      .share-pill {
-        border: 1px solid rgba(56, 189, 248, 0.45);
-        background: rgba(56, 189, 248, 0.14); color: #7dd3fc;
-        font-size: 12px; font-weight: 700; padding: 6px 11px;
-        border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-      }
+      .local-pill { font-size: 10.5px; font-weight: 600; color: var(--muted); border: 1px solid var(--border); background: #0f172a; padding: 5px 9px; border-radius: 999px; }
+      .share-pill { border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.14); color: #7dd3fc; font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
       .main { padding: 12px 16px 0; display: flex; flex-direction: column; gap: 14px; }
       .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 16px; }
-      .inner-box {
-        background: var(--card-inner); border: 1px solid rgba(30, 41, 59, 0.7);
-        border-radius: 16px; padding: 12px;
-      }
-      .disclaimer-strip {
-        display: flex; align-items: center; gap: 8px; font-size: 11.5px; line-height: 1.35;
-        color: var(--muted); background: rgba(15, 23, 42, 0.75);
-        border: 1px solid var(--border); border-radius: 14px; padding: 9px 12px;
-      }
-      .alert-danger {
-        background: rgba(127, 29, 29, 0.55); border: 1px solid rgba(239, 68, 68, 0.65);
-        border-radius: 18px; padding: 14px; color: #fee2e2;
-      }
-      .alert-warning {
-        background: rgba(124, 45, 18, 0.48); border: 1px solid rgba(245, 158, 11, 0.55);
-        border-radius: 18px; padding: 13px 14px; color: #ffedd5;
-      }
-      .btn {
-        border: none; border-radius: 16px; font-weight: 700; cursor: pointer;
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        min-height: 50px; padding: 12px 16px; font-size: 15px; text-decoration: none;
-        transition: transform 0.1s ease;
-      }
+      .inner-box { background: var(--card-inner); border: 1px solid rgba(30, 41, 59, 0.7); border-radius: 16px; padding: 12px; }
+      .disclaimer-strip { display: flex; align-items: center; gap: 8px; font-size: 11.5px; line-height: 1.35; color: var(--muted); background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); border-radius: 14px; padding: 9px 12px; }
+      .alert-danger { background: rgba(127, 29, 29, 0.55); border: 1px solid rgba(239, 68, 68, 0.65); border-radius: 18px; padding: 14px; color: #fee2e2; }
+      .alert-warning { background: rgba(124, 45, 18, 0.48); border: 1px solid rgba(245, 158, 11, 0.55); border-radius: 18px; padding: 13px 14px; color: #ffedd5; }
+      .btn { border: none; border-radius: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 16px; font-size: 15px; text-decoration: none; transition: transform 0.1s ease; }
       .btn:active { transform: scale(0.98); }
       .btn-primary { background: var(--green); color: #022c22; box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22); }
       .btn-sky { background: var(--sky); color: #082f49; }
@@ -95,62 +65,29 @@
       .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
       .gauge-wrap { display: flex; flex-direction: column; align-items: center; padding: 14px 16px 18px; }
       .gauge-svg-box { position: relative; width: 224px; height: 196px; display: flex; align-items: center; justify-content: center; }
-      .gauge-center {
-        position: absolute; inset: 0; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; padding-top: 16px; text-align: center;
-      }
+      .gauge-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 16px; text-align: center; }
       .gauge-value { font-size: 46px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: -0.03em; }
       .status-pill { margin-top: -6px; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid; }
       .segmented { display: inline-flex; background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 3px; gap: 2px; }
       .segmented button { border: none; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 9px; cursor: pointer; }
       .segmented button.active { background: #1e293b; color: #fff; }
       label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-      input[type='text'], input[type='number'], input[type='datetime-local'] {
-        width: 100%; background: #020617; border: 1px solid #334155; border-radius: 14px;
-        color: #fff; padding: 12px; font-size: 15px; font-weight: 600; outline: none;
-      }
+      input[type='text'], input[type='number'], input[type='datetime-local'] { width: 100%; background: #020617; border: 1px solid #334155; border-radius: 14px; color: #fff; padding: 12px; font-size: 15px; font-weight: 600; outline: none; }
       input:focus { border-color: var(--green); }
-      .choice-btn {
-        width: 100%; text-align: left; background: var(--card-inner); border: 1px solid var(--border);
-        border-radius: 16px; padding: 10px 11px; color: var(--text); cursor: pointer;
-        display: flex; align-items: center; gap: 9px;
-      }
+      .choice-btn { width: 100%; text-align: left; background: var(--card-inner); border: 1px solid var(--border); border-radius: 16px; padding: 10px 11px; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 9px; }
       .choice-btn.active { border-color: var(--green); background: rgba(16, 185, 129, 0.14); }
       .choice-btn.active-sky { border-color: var(--sky); background: rgba(56, 189, 248, 0.14); }
       .custom-chip-wrap { position: relative; display: flex; align-items: stretch; }
-      .custom-chip-del {
-        position: absolute; top: 4px; right: 4px; width: 22px; height: 22px;
-        border-radius: 999px; border: none; background: rgba(239, 68, 68, 0.2);
-        color: #fca5a5; font-size: 11px; font-weight: 800; cursor: pointer;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .level-btn {
-        border: 1px solid var(--border); background: var(--card-inner); color: var(--text);
-        border-radius: 14px; padding: 10px 4px; cursor: pointer; text-align: center;
-        display: flex; flex-direction: column; align-items: center; gap: 2px;
-      }
+      .custom-chip-del { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 999px; border: none; background: rgba(239, 68, 68, 0.2); color: #fca5a5; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+      .level-btn { border: 1px solid var(--border); background: var(--card-inner); color: var(--text); border-radius: 14px; padding: 10px 4px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
       .level-btn.active { border-color: var(--green); background: rgba(16, 185, 129, 0.18); color: #34d399; }
-      .bottom-nav {
-        position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-        background: rgba(2, 6, 23, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
-      }
+      .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(2, 6, 23, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); }
       .nav-grid { max-width: 460px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
-      .nav-btn {
-        background: transparent; border: none; color: var(--muted); min-height: 64px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-      }
+      .nav-btn { background: transparent; border: none; color: var(--muted); min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
       .nav-btn.active { color: var(--green); }
-      .modal-backdrop {
-        position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.86);
-        backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center;
-      }
+      .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; }
       @media (min-width: 520px) { .modal-backdrop { align-items: center; padding: 16px; } }
-      .modal-sheet {
-        width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto;
-        background: #0f172a; border: 1px solid var(--border); border-radius: 26px 26px 0 0;
-        padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      }
+      .modal-sheet { width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid var(--border); border-radius: 26px 26px 0 0; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); }
       @media (min-width: 520px) { .modal-sheet { border-radius: 26px; } }
       .mono-box { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; line-height: 1.5; color: #7dd3fc; }
       .muted { color: var(--muted); }
@@ -162,227 +99,11 @@
     </style>
   </head>
   <body>
-    <div id="app"></div>
-
-    <script>
-      (function () {
-        'use strict';
-
-        // =====================================================================
-        // MODULE DE CALCULS PHARMACOCINÉTIQUES ISOLÉ (Watson + Widmark + Repas)
-        // =====================================================================
-
-        const ETHANOL_DENSITY = 0.789;
-        const STANDARD_DRINK_GRAMS = 10;
-        const LEGAL_LIMIT_GENERAL = 0.5;
-        const LEGAL_LIMIT_PROBATIONARY = 0.2;
-        const DANGER_HEALTH_LIMIT = 2.0;
-
-        /** Échelle d'entraînement du foie de 1 à 5 -> vitesse d'élimination (g/L/h) */
-        const LIVER_LEVELS = {
-          1: { level: 1, rate: 0.11, label: 'Très sensible', desc: 'Peu habitué, élimination lente (0,11 g/L/h)' },
-          2: { level: 2, rate: 0.13, label: 'Occasionnel', desc: 'Élimination un peu lente (0,13 g/L/h)' },
-          3: { level: 3, rate: 0.15, label: 'Moyen', desc: 'Référence standard (0,15 g/L/h)' },
-          4: { level: 4, rate: 0.18, label: 'Habitué', desc: 'Élimination rapide (0,18 g/L/h)' },
-          5: { level: 5, rate: 0.22, label: 'Très entraîné', desc: 'Foie très habitué, élimination rapide (0,22 g/L/h)' },
-        };
-
-        function getLiverRate(profile) {
-          const lvl = LIVER_LEVELS[profile.liverLevel];
-          return lvl ? lvl.rate : Number(profile.eliminationRate) || 0.15;
-        }
-
-        function inferLiverLevel(rate) {
-          const r = Number(rate) || 0.15;
-          if (r <= 0.115) return 1;
-          if (r <= 0.14) return 2;
-          if (r <= 0.165) return 3;
-          if (r <= 0.20) return 4;
-          return 5;
-        }
-
-        /** Alcool pur (g) = volume (ml) × degré (%) × 0,789 / 100 */
-        function calculatePureAlcoholGrams(volumeCl, abvPercent) {
-          return (Math.max(0, Number(volumeCl) || 0) * 10 * Math.max(0, Number(abvPercent) || 0) * ETHANOL_DENSITY) / 100;
-        }
-
-        function calculateStandardDrinks(pureGrams) {
-          return pureGrams / STANDARD_DRINK_GRAMS;
-        }
-
-        /** Eau Corporelle Totale (Watson, 1980) */
-        function calculateWatsonTBW(profile) {
-          const age = Math.max(18, Number(profile.age) || 30);
-          const height = Math.max(100, Number(profile.heightCm) || 170);
-          const weight = Math.max(30, Number(profile.weightKg) || 70);
-          const tbw =
-            profile.sex === 'male'
-              ? 2.447 - 0.09516 * age + 0.1074 * height + 0.3362 * weight
-              : -2.097 + 0.1069 * height + 0.2466 * weight;
-          return Math.max(12, tbw);
-        }
-
-        /** Facteur de diffusion r de Widmark issu de Watson */
-        function calculateWidmarkFactor(profile) {
-          const tbw = calculateWatsonTBW(profile);
-          const bloodWaterFraction = profile.sex === 'male' ? 0.823 : 0.839;
-          const volumeOfDistributionL = tbw / bloodWaterFraction;
-          const weight = Math.max(30, Number(profile.weightKg) || 70);
-          return {
-            tbw: tbw,
-            bloodWaterFraction: bloodWaterFraction,
-            volumeOfDistributionL: volumeOfDistributionL,
-            widmarkR: volumeOfDistributionL / weight,
-          };
-        }
-
-        /** Paramètres d'absorption progressive selon l'état de l'estomac */
-        const MEAL_PHARMACOKINETICS = {
-          fasting: { label: 'À jeun', emoji: '🫗', desc: 'Estomac vide : montée rapide et pic plus élevé.', tauMin: 10, bioavailability: 1.0, activeBeforeMin: 0, activeAfterMin: 60 },
-          snack: { label: 'Collation légère', emoji: '🥨', desc: 'Biscuits, encas : ralentit légèrement l’absorption.', tauMin: 22, bioavailability: 0.94, activeBeforeMin: 20, activeAfterMin: 120 },
-          full: { label: 'Repas complet', emoji: '🍽️', desc: 'Repas équilibré : absorption étalée, pic modéré.', tauMin: 40, bioavailability: 0.86, activeBeforeMin: 25, activeAfterMin: 210 },
-          fatty: { label: 'Repas gras / copieux', emoji: '🍔', desc: 'Repas riche : vidange lente, pic nettement réduit.', tauMin: 58, bioavailability: 0.8, activeBeforeMin: 30, activeAfterMin: 270 },
-        };
-
-        function getEffectiveMealForDrink(drinkTimestamp, meals) {
-          if (!meals || meals.length === 0) return 'fasting';
-          const sorted = meals.slice().sort(function (a, b) { return a.timestamp - b.timestamp; });
-          let lastFastingReset = -Infinity;
-          for (let i = 0; i < sorted.length; i++) {
-            if (sorted[i].type === 'fasting' && sorted[i].timestamp <= drinkTimestamp) {
-              lastFastingReset = sorted[i].timestamp;
-            }
-          }
-          let selected = 'fasting';
-          let maxTau = MEAL_PHARMACOKINETICS.fasting.tauMin;
-          for (let i = 0; i < sorted.length; i++) {
-            const m = sorted[i];
-            if (m.timestamp <= lastFastingReset) continue;
-            const cfg = MEAL_PHARMACOKINETICS[m.type] || MEAL_PHARMACOKINETICS.fasting;
-            if (drinkTimestamp >= m.timestamp - cfg.activeBeforeMin * 60000 &&
-                drinkTimestamp <= m.timestamp + cfg.activeAfterMin * 60000 &&
-                cfg.tauMin > maxTau) {
-              maxTau = cfg.tauMin;
-              selected = m.type;
-            }
-          }
-          return selected;
-        }
-
-        function erlang2Cdf(u) {
-          if (u <= 0) return 0;
-          if (u > 20) return 1;
-          return 1 - (1 + u) * Math.exp(-u);
-        }
-
-        function analyzeAlcoholTimeline(drinks, meals, profile, now, chartWindowHours) {
-          const dailyPeakMap = new Map();
-          const emptySummary = {
-            currentBac: 0, isRising: false, hasActiveSession: false,
-            activePeakBac: 0, activePeakTime: null, timeToZero: null,
-            timeBelow05: null, timeBelow02: null,
-            willExceed05: false, willExceed02: false, willExceed20: false,
-          };
-
-          const windowMs = chartWindowHours * 3600000;
-          const chartStart = Math.floor((now - windowMs * 0.35) / 60000) * 60000;
-          const chartEnd = Math.ceil((now + windowMs * 0.65) / 60000) * 60000;
-          const chartStepMs = chartWindowHours <= 12 ? 5 * 60000 : chartWindowHours <= 24 ? 10 * 60000 : 20 * 60000;
-
-          if (!drinks || drinks.length === 0) {
-            const pts = [];
-            for (let ts = chartStart; ts <= chartEnd; ts += chartStepMs) pts.push({ timestamp: ts, bac: 0 });
-            return { summary: emptySummary, chartPoints: pts, dailyPeakMap: dailyPeakMap };
-          }
-
-          const widmark = calculateWidmarkFactor(profile);
-          const stepMs = 60000;
-          const elimPerStep = getLiverRate(profile) / 60;
-
-          const prepared = drinks.slice().sort(function (a, b) { return a.timestamp - b.timestamp; }).map(function (d) {
-            const cfg = MEAL_PHARMACOKINETICS[getEffectiveMealForDrink(d.timestamp, meals)] || MEAL_PHARMACOKINETICS.fasting;
-            const tauMs = cfg.tauMin * 60000;
-            return {
-              timestamp: d.timestamp,
-              effectiveGrams: d.pureAlcoholGrams * cfg.bioavailability,
-              tauMs: tauMs,
-              endAbsorptionMs: d.timestamp + 12 * tauMs,
-              absorbedSoFar: 0,
-            };
-          });
-
-          const simStart = Math.floor(prepared[0].timestamp / stepMs) * stepMs;
-          let latestAbsEnd = simStart;
-          for (let i = 0; i < prepared.length; i++) {
-            if (prepared[i].endAbsorptionMs > latestAbsEnd) latestAbsEnd = prepared[i].endAbsorptionMs;
-          }
-          const simMaxEnd = Math.max(now + 48 * 3600000, latestAbsEnd + 72 * 3600000, chartEnd);
-
-          const chartSampleMap = new Map();
-          const episodes = [];
-          let currentEpisode = null;
-          let bac = 0;
-          let cursor = 0;
-          let t = simStart;
-          let guard = 0;
-
-          while (t <= simMaxEnd && guard < 250000) {
-            guard++;
-            while (cursor < prepared.length && t > prepared[cursor].endAbsorptionMs && prepared[cursor].absorbedSoFar >= prepared[cursor].effectiveGrams * 0.9999) {
-              cursor++;
-            }
-
-            let hasActiveAbs = false;
-            let deltaAbsGrams = 0;
-            for (let i = cursor; i < prepared.length; i++) {
-              const d = prepared[i];
-              if (d.timestamp > t + stepMs) break;
-              if (t <= d.endAbsorptionMs || d.absorbedSoFar < d.effectiveGrams * 0.9999) {
-                hasActiveAbs = true;
-                const u1 = Math.max(0, t - d.timestamp) / d.tauMs;
-                const u2 = Math.max(0, t + stepMs - d.timestamp) / d.tauMs;
-                const delta = Math.max(0, d.effectiveGrams * (erlang2Cdf(u2) - erlang2Cdf(u1)));
-                d.absorbedSoFar += delta;
-                deltaAbsGrams += delta;
-              }
-            }
-
-            if (bac === 0 && !hasActiveAbs && deltaAbsGrams === 0) {
-              if (currentEpisode) { currentEpisode.end = t; episodes.push(currentEpisode); currentEpisode = null; }
-              if (cursor < prepared.length) {
-                const nextTick = Math.floor(prepared[cursor].timestamp / stepMs) * stepMs;
-                if (nextTick > t + stepMs) { t = nextTick; continue; }
-              } else if (t >= chartEnd) break;
-              else { t = chartEnd + stepMs; continue; }
-            }
-
-            if (bac > 0) {
-              const dk = getSoireeDayKey(t);
-              if (bac > (dailyPeakMap.get(dk) || 0)) dailyPeakMap.set(dk, bac);
-            }
-
-            const nearNow = t >= now - 48 * 3600000 && t <= now + 96 * 3600000;
-            if (bac > 0.0005 || hasActiveAbs || deltaAbsGrams > 0) {
-              if (!currentEpisode) currentEpisode = { start: t, end: t, points: [] };
-              if (nearNow) currentEpisode.points.push({ t: t, bac: bac });
-            } else if (currentEpisode) {
-              if (nearNow) currentEpisode.points.push({ t: t, bac: 0 });
-              currentEpisode.end = t;
-              episodes.push(currentEpisode);
-              currentEpisode = null;
-            }
-
-            if (t >= chartStart && t <= chartEnd) chartSampleMap.set(t, bac);
-            bac = Math.max(0, bac + deltaAbsGrams / widmark.volumeOfDistributionL - elimPerStep);
-
-            if (bac === 0 && !hasActiveAbs && cursor >= prepared.length && t > Math.max(now, chartEnd)) {
-              if (currentEpisode) { currentEpisode.end = t; episodes.push(currentEpisode); currentEpisode = null; }
-              break;
-            }
-            t += stepMs;
-          }
-          if (currentEpisode) { currentEpisode.end = t; episodes.push(currentEpisode); }
-
-          const nowMin = Math.round(now / stepMs) * stepMs;
-          const tsSet = new Set();
-          for (let ts = chartStart; ts <= chartEnd; ts += chartStepMs) tsSet.ad
+    <div id="app" style="padding:24px;text-align:center;color:#94a3b8;font-size:14px">
+      Chargement d'ÉthyloCalc...
+    </div>
+    <script src="./calc.js"></script>
+    <script src="./ui.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

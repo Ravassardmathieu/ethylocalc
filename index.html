@@ -1,0 +1,2446 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#020617" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>ÉthyloCalc — Estimation d'alcoolémie</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #020617;
+        --card: rgba(15, 23, 42, 0.9);
+        --card-inner: rgba(2, 6, 23, 0.72);
+        --border: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --green: #10b981;
+        --orange: #f59e0b;
+        --red: #ef4444;
+        --sky: #38bdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+          sans-serif;
+        overscroll-behavior-y: contain;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        padding-bottom: 92px;
+      }
+
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(2, 6, 23, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #0f172a;
+        padding: 12px 16px;
+      }
+
+      .container {
+        max-width: 460px;
+        margin: 0 auto;
+      }
+
+      .header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-badge {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background: rgba(16, 185, 129, 0.16);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .local-pill {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        background: #0f172a;
+        padding: 5px 10px;
+        border-radius: 999px;
+      }
+
+      .main {
+        padding: 12px 16px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 16px;
+      }
+
+      .inner-box {
+        background: var(--card-inner);
+        border: 1px solid rgba(30, 41, 59, 0.7);
+        border-radius: 16px;
+        padding: 12px;
+      }
+
+      .disclaimer-strip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: var(--muted);
+        background: rgba(15, 23, 42, 0.75);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 9px 12px;
+      }
+
+      .alert-danger {
+        background: rgba(127, 29, 29, 0.55);
+        border: 1px solid rgba(239, 68, 68, 0.65);
+        border-radius: 18px;
+        padding: 14px;
+        color: #fee2e2;
+      }
+
+      .alert-warning {
+        background: rgba(124, 45, 18, 0.48);
+        border: 1px solid rgba(245, 158, 11, 0.55);
+        border-radius: 18px;
+        padding: 13px 14px;
+        color: #ffedd5;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 12px 16px;
+        font-size: 15px;
+        transition: transform 0.1s ease, opacity 0.15s ease;
+        text-decoration: none;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #022c22;
+        box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22);
+      }
+
+      .btn-sky {
+        background: var(--sky);
+        color: #082f49;
+      }
+
+      .btn-secondary {
+        background: #0f172a;
+        color: #7dd3fc;
+        border: 1px solid #334155;
+      }
+
+      .btn-ghost {
+        background: #0f172a;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-danger {
+        background: var(--red);
+        color: #ffffff;
+      }
+
+      .btn-danger-outline {
+        background: rgba(127, 29, 29, 0.22);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.35);
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 7px 12px;
+        font-size: 12.5px;
+        border-radius: 12px;
+      }
+
+      .action-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 10px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+
+      .gauge-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 14px 16px 18px;
+      }
+
+      .gauge-svg-box {
+        position: relative;
+        width: 224px;
+        height: 196px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gauge-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 16px;
+        text-align: center;
+      }
+
+      .gauge-value {
+        font-size: 46px;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .status-pill {
+        margin-top: -6px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid;
+      }
+
+      .segmented {
+        display: inline-flex;
+        background: #020617;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .segmented button {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+
+      .segmented button.active {
+        background: #1e293b;
+        color: #ffffff;
+      }
+
+      label.field-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      input[type='text'],
+      input[type='number'],
+      input[type='datetime-local'] {
+        width: 100%;
+        background: #020617;
+        border: 1px solid #334155;
+        border-radius: 14px;
+        color: #ffffff;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: var(--green);
+      }
+
+      .choice-btn {
+        width: 100%;
+        text-align: left;
+        background: var(--card-inner);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 11px 12px;
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .choice-btn.active {
+        border-color: var(--green);
+        background: rgba(16, 185, 129, 0.14);
+      }
+
+      .choice-btn.active-sky {
+        border-color: var(--sky);
+        background: rgba(56, 189, 248, 0.14);
+      }
+
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background: rgba(2, 6, 23, 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-grid {
+        max-width: 460px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .nav-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        min-height: 64px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .nav-btn.active {
+        color: var(--green);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(2, 6, 23, 0.86);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0;
+      }
+
+      @media (min-width: 520px) {
+        .modal-backdrop {
+          align-items: center;
+          padding: 16px;
+        }
+      }
+
+      .modal-sheet {
+        width: 100%;
+        max-width: 460px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: #0f172a;
+        border: 1px solid var(--border);
+        border-radius: 26px 26px 0 0;
+        padding: 20px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      }
+
+      @media (min-width: 520px) {
+        .modal-sheet {
+          border-radius: 26px;
+        }
+      }
+
+      .mono-box {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.5;
+        color: #7dd3fc;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .small {
+        font-size: 12px;
+      }
+
+      .xs {
+        font-size: 11px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 14.5px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // =====================================================================
+        // MODULE DE CALCULS PHARMACOCINÉTIQUES ISOLÉ (Watson + Widmark + Repas)
+        // =====================================================================
+
+        /** Densité de l'éthanol pur (g/ml) */
+        const ETHANOL_DENSITY = 0.789;
+        /** Un verre standard en France = 10 g d'alcool pur */
+        const STANDARD_DRINK_GRAMS = 10;
+        /** Seuils légaux et sanitaires en France (g/L de sang) */
+        const LEGAL_LIMIT_GENERAL = 0.5;
+        const LEGAL_LIMIT_PROBATIONARY = 0.2;
+        const DANGER_HEALTH_LIMIT = 2.0;
+
+        /**
+         * Calcule les grammes d'alcool pur : volume (ml) × degré (% vol.) × 0,789 / 100
+         */
+        function calculatePureAlcoholGrams(volumeCl, abvPercent) {
+          const volumeMl = Math.max(0, Number(volumeCl) || 0) * 10;
+          const abv = Math.max(0, Number(abvPercent) || 0);
+          return (volumeMl * abv * ETHANOL_DENSITY) / 100;
+        }
+
+        function calculateStandardDrinks(pureGrams) {
+          return pureGrams / STANDARD_DRINK_GRAMS;
+        }
+
+        /**
+         * Eau Corporelle Totale (TBW en litres) selon Watson (1980/1981) :
+         * - Homme : 2,447 - 0,09516 * âge + 0,1074 * taille(cm) + 0,3362 * poids(kg)
+         * - Femme : -2,097 + 0,1069 * taille(cm) + 0,2466 * poids(kg)
+         */
+        function calculateWatsonTBW(profile) {
+          const age = Math.max(18, Number(profile.age) || 30);
+          const height = Math.max(100, Number(profile.heightCm) || 170);
+          const weight = Math.max(30, Number(profile.weightKg) || 70);
+          const tbw =
+            profile.sex === 'male'
+              ? 2.447 - 0.09516 * age + 0.1074 * height + 0.3362 * weight
+              : -2.097 + 0.1069 * height + 0.2466 * weight;
+          return Math.max(12, tbw);
+        }
+
+        /**
+         * Facteur de diffusion r de Widmark dérivé de l'eau corporelle totale (Watson)
+         * et de la fraction moyenne d'eau dans le sang (0,823 H / 0,839 F).
+         */
+        function calculateWidmarkFactor(profile) {
+          const tbw = calculateWatsonTBW(profile);
+          const bloodWaterFraction = profile.sex === 'male' ? 0.823 : 0.839;
+          const volumeOfDistributionL = tbw / bloodWaterFraction;
+          const weight = Math.max(30, Number(profile.weightKg) || 70);
+          return {
+            tbw: tbw,
+            bloodWaterFraction: bloodWaterFraction,
+            volumeOfDistributionL: volumeOfDistributionL,
+            widmarkR: volumeOfDistributionL / weight,
+          };
+        }
+
+        /**
+         * Paramètres d'absorption progressive selon le repas (loi d'Erlang-2).
+         * Plus le repas est copieux/gras, plus tauMin est grand (absorption lente)
+         * et plus la biodisponibilité diminue légèrement, réduisant le pic.
+         */
+        const MEAL_PHARMACOKINETICS = {
+          fasting: {
+            label: 'À jeun',
+            emoji: '🫗',
+            desc: 'Estomac vide : montée rapide et pic plus élevé.',
+            tauMin: 10,
+            bioavailability: 1.0,
+            activeBeforeMin: 0,
+            activeAfterMin: 60,
+          },
+          snack: {
+            label: 'Collation légère',
+            emoji: '🥨',
+            desc: 'Biscuits, encas : ralentit légèrement l’absorption.',
+            tauMin: 22,
+            bioavailability: 0.94,
+            activeBeforeMin: 20,
+            activeAfterMin: 120,
+          },
+          full: {
+            label: 'Repas complet',
+            emoji: '🍽️',
+            desc: 'Repas équilibré : absorption étalée, pic modéré.',
+            tauMin: 40,
+            bioavailability: 0.86,
+            activeBeforeMin: 25,
+            activeAfterMin: 210,
+          },
+          fatty: {
+            label: 'Repas gras / copieux',
+            emoji: '🍔',
+            desc: 'Repas riche : vidange lente, pic nettement réduit.',
+            tauMin: 58,
+            bioavailability: 0.8,
+            activeBeforeMin: 30,
+            activeAfterMin: 270,
+          },
+        };
+
+        /** Associe l'état gastrique applicable à une boisson donnée */
+        function getEffectiveMealForDrink(drinkTimestamp, meals) {
+          if (!meals || meals.length === 0) return 'fasting';
+          const sortedMeals = meals.slice().sort(function (a, b) {
+            return a.timestamp - b.timestamp;
+          });
+
+          let lastFastingReset = -Infinity;
+          for (let i = 0; i < sortedMeals.length; i++) {
+            if (sortedMeals[i].type === 'fasting' && sortedMeals[i].timestamp <= drinkTimestamp) {
+              lastFastingReset = sortedMeals[i].timestamp;
+            }
+          }
+
+          let selectedType = 'fasting';
+          let maxTau = MEAL_PHARMACOKINETICS.fasting.tauMin;
+
+          for (let i = 0; i < sortedMeals.length; i++) {
+            const m = sortedMeals[i];
+            if (m.timestamp <= lastFastingReset) continue;
+            const cfg = MEAL_PHARMACOKINETICS[m.type] || MEAL_PHARMACOKINETICS.fasting;
+            const winStart = m.timestamp - cfg.activeBeforeMin * 60000;
+            const winEnd = m.timestamp + cfg.activeAfterMin * 60000;
+            if (drinkTimestamp >= winStart && drinkTimestamp <= winEnd && cfg.tauMin > maxTau) {
+              maxTau = cfg.tauMin;
+              selectedType = m.type;
+            }
+          }
+          return selectedType;
+        }
+
+        /** Fonction de répartition d'Erlang-2 : F(u) = 1 - (1 + u) * exp(-u) */
+        function erlang2Cdf(u) {
+          if (u <= 0) return 0;
+          if (u > 20) return 1;
+          return 1 - (1 + u) * Math.exp(-u);
+        }
+
+        /**
+         * Simule minute par minute l'absorption et l'élimination linéaire (ordre 0)
+         * sur une soirée ou sur plusieurs jours consécutifs.
+         */
+        function analyzeAlcoholTimeline(drinks, meals, profile, now, chartWindowHours) {
+          const dailyPeakMap = new Map();
+          const emptySummary = {
+            currentBac: 0,
+            isRising: false,
+            hasActiveSession: false,
+            activePeakBac: 0,
+            activePeakTime: null,
+            timeToZero: null,
+            timeBelow05: null,
+            timeBelow02: null,
+            willExceed05: false,
+            willExceed02: false,
+            willExceed20: false,
+          };
+
+          const windowMs = chartWindowHours * 3600000;
+          const chartStart = Math.floor((now - windowMs * 0.35) / 60000) * 60000;
+          const chartEnd = Math.ceil((now + windowMs * 0.65) / 60000) * 60000;
+          const chartStepMs =
+            chartWindowHours <= 12 ? 5 * 60000 : chartWindowHours <= 24 ? 10 * 60000 : 20 * 60000;
+
+          if (!drinks || drinks.length === 0) {
+            const pts = [];
+            for (let ts = chartStart; ts <= chartEnd; ts += chartStepMs) {
+              pts.push({ timestamp: ts, bac: 0 });
+            }
+            return { summary: emptySummary, chartPoints: pts, dailyPeakMap: dailyPeakMap };
+          }
+
+          const widmark = calculateWidmarkFactor(profile);
+          const stepMs = 60000; // 1 minute
+          const elimPerStep = Math.max(0.05, Number(profile.eliminationRate) || 0.15) / 60;
+
+          const prepared = drinks
+            .slice()
+            .sort(function (a, b) {
+              return a.timestamp - b.timestamp;
+            })
+            .map(function (drink) {
+              const mealType = getEffectiveMealForDrink(drink.timestamp, meals);
+              const cfg = MEAL_PHARMACOKINETICS[mealType] || MEAL_PHARMACOKINETICS.fasting;
+              const tauMs = cfg.tauMin * 60000;
+              return {
+                timestamp: drink.timestamp,
+                effectiveGrams: drink.pureAlcoholGrams * cfg.bioavailability,
+                tauMs: tauMs,
+                endAbsorptionMs: drink.timestamp + 12 * tauMs,
+                absorbedSoFar: 0,
+              };
+            });
+
+          const simStart = Math.floor(prepared[0].timestamp / stepMs) * stepMs;
+          let latestAbsEnd = simStart;
+          for (let i = 0; i < prepared.length; i++) {
+            if (prepared[i].endAbsorptionMs > latestAbsEnd) {
+              latestAbsEnd = prepared[i].endAbsorptionMs;
+            }
+          }
+          const simMaxEnd = Math.max(now + 48 * 3600000, latestAbsEnd + 72 * 3600000, chartEnd);
+
+          const chartSampleMap = new Map();
+          const episodes = [];
+          let currentEpisode = null;
+          let bac = 0;
+          let cursor = 0;
+          let t = simStart;
+          let guard = 0;
+          const MAX_STEPS = 250000;
+
+          while (t <= simMaxEnd && guard < MAX_STEPS) {
+            guard++;
+
+            while (
+              cursor < prepared.length &&
+              t > prepared[cursor].endAbsorptionMs &&
+              prepared[cursor].absorbedSoFar >= prepared[cursor].effectiveGrams * 0.9999
+            ) {
+              cursor++;
+            }
+
+            let hasActiveAbs = false;
+            let deltaAbsGrams = 0;
+
+            for (let i = cursor; i < prepared.length; i++) {
+              const d = prepared[i];
+              if (d.timestamp > t + stepMs) break;
+              if (t <= d.endAbsorptionMs || d.absorbedSoFar < d.effectiveGrams * 0.9999) {
+                hasActiveAbs = true;
+                const u1 = Math.max(0, t - d.timestamp) / d.tauMs;
+                const u2 = Math.max(0, t + stepMs - d.timestamp) / d.tauMs;
+                const delta = Math.max(0, d.effectiveGrams * (erlang2Cdf(u2) - erlang2Cdf(u1)));
+                d.absorbedSoFar += delta;
+                deltaAbsGrams += delta;
+              }
+            }
+
+            if (bac === 0 && !hasActiveAbs && deltaAbsGrams === 0) {
+              if (currentEpisode) {
+                currentEpisode.end = t;
+                episodes.push(currentEpisode);
+                currentEpisode = null;
+              }
+              if (cursor < prepared.length) {
+                const nextTick = Math.floor(prepared[cursor].timestamp / stepMs) * stepMs;
+                if (nextTick > t + stepMs) {
+                  t = nextTick;
+                  continue;
+                }
+              } else if (t >= chartEnd) {
+                break;
+              } else {
+                t = chartEnd + stepMs;
+                continue;
+              }
+            }
+
+            if (bac > 0) {
+              const dk = getSoireeDayKey(t);
+              const prev = dailyPeakMap.get(dk) || 0;
+              if (bac > prev) dailyPeakMap.set(dk, bac);
+            }
+
+            const nearNow = t >= now - 48 * 3600000 && t <= now + 96 * 3600000;
+            if (bac > 0.0005 || hasActiveAbs || deltaAbsGrams > 0) {
+              if (!currentEpisode) currentEpisode = { start: t, end: t, points: [] };
+              if (nearNow) currentEpisode.points.push({ t: t, bac: bac });
+            } else if (currentEpisode) {
+              if (nearNow) currentEpisode.points.push({ t: t, bac: 0 });
+              currentEpisode.end = t;
+              episodes.push(currentEpisode);
+              currentEpisode = null;
+            }
+
+            if (t >= chartStart && t <= chartEnd) {
+              chartSampleMap.set(t, bac);
+            }
+
+            bac = Math.max(0, bac + deltaAbsGrams / widmark.volumeOfDistributionL - elimPerStep);
+
+            if (bac === 0 && !hasActiveAbs && cursor >= prepared.length && t > Math.max(now, chartEnd)) {
+              if (currentEpisode) {
+                currentEpisode.end = t;
+                episodes.push(currentEpisode);
+                currentEpisode = null;
+              }
+              break;
+            }
+
+            t += stepMs;
+          }
+
+          if (currentEpisode) {
+            currentEpisode.end = t;
+            episodes.push(currentEpisode);
+          }
+
+          const nowMin = Math.round(now / stepMs) * stepMs;
+          const tsSet = new Set();
+          for (let ts = chartStart; ts <= chartEnd; ts += chartStepMs) tsSet.add(ts);
+          if (nowMin >= chartStart && nowMin <= chartEnd) tsSet.add(nowMin);
+
+          const sortedTs = Array.from(tsSet).sort(function (a, b) {
+            return a - b;
+          });
+          const chartPoints = sortedTs.map(function (ts) {
+            return {
+              timestamp: ts,
+              bac: Number((chartSampleMap.get(ts) || 0).toFixed(3)),
+            };
+          });
+
+          let activeEp = null;
+          for (let i = 0; i < episodes.length; i++) {
+            if (nowMin >= episodes[i].start && nowMin <= episodes[i].end) {
+              activeEp = episodes[i];
+              break;
+            }
+          }
+
+          if (!activeEp || activeEp.points.length === 0) {
+            return { summary: emptySummary, chartPoints: chartPoints, dailyPeakMap: dailyPeakMap };
+          }
+
+          const pts = activeEp.points;
+          let nowPt = pts[0];
+          let bestDist = Infinity;
+          for (let i = 0; i < pts.length; i++) {
+            const dist = Math.abs(pts[i].t - nowMin);
+            if (dist < bestDist) {
+              bestDist = dist;
+              nowPt = pts[i];
+            }
+          }
+
+          const currentBac = nowPt.bac;
+          let activePeakBac = 0;
+          let activePeakTime = null;
+          let maxFutureBac = currentBac;
+
+          for (let i = 0; i < pts.length; i++) {
+            if (pts[i].bac > activePeakBac) {
+              activePeakBac = pts[i].bac;
+              activePeakTime = pts[i].t;
+            }
+            if (pts[i].t >= nowMin && pts[i].bac > maxFutureBac) {
+              maxFutureBac = pts[i].bac;
+            }
+          }
+
+          function findReturnBelow(threshold) {
+            let lastIdx = -1;
+            for (let i = 0; i < pts.length; i++) {
+              if (pts[i].t >= nowMin && pts[i].bac >= threshold) lastIdx = i;
+            }
+            if (lastIdx === -1) return null;
+            return lastIdx + 1 < pts.length ? pts[lastIdx + 1].t : null;
+          }
+
+          let lastNonZeroIdx = -1;
+          for (let i = 0; i < pts.length; i++) {
+            if (pts[i].t >= nowMin && pts[i].bac >= 0.005) lastNonZeroIdx = i;
+          }
+          let timeToZero = null;
+          if (lastNonZeroIdx !== -1 && lastNonZeroIdx + 1 < pts.length) {
+            timeToZero = pts[lastNonZeroIdx + 1].t;
+          } else if (activeEp.end > nowMin && (currentBac >= 0.005 || maxFutureBac >= 0.005)) {
+            timeToZero = activeEp.end;
+          }
+
+          return {
+            summary: {
+              currentBac: currentBac,
+              isRising: maxFutureBac > currentBac + 0.01,
+              hasActiveSession: true,
+              activePeakBac: activePeakBac,
+              activePeakTime: activePeakTime,
+              timeToZero: timeToZero,
+              timeBelow05: findReturnBelow(LEGAL_LIMIT_GENERAL),
+              timeBelow02: findReturnBelow(LEGAL_LIMIT_PROBATIONARY),
+              willExceed05: maxFutureBac >= LEGAL_LIMIT_GENERAL,
+              willExceed02: maxFutureBac >= LEGAL_LIMIT_PROBATIONARY,
+              willExceed20: maxFutureBac > DANGER_HEALTH_LIMIT,
+            },
+            chartPoints: chartPoints,
+            dailyPeakMap: dailyPeakMap,
+          };
+        }
+
+        // =====================================================================
+        // UTILITAIRES DE DATES, FORMATAGE ET STOCKAGE LOCAL
+        // =====================================================================
+
+        function pad2(n) {
+          return String(n).padStart(2, '0');
+        }
+
+        function toDateTimeLocal(ts) {
+          const d = new Date(ts);
+          return (
+            d.getFullYear() +
+            '-' +
+            pad2(d.getMonth() + 1) +
+            '-' +
+            pad2(d.getDate()) +
+            'T' +
+            pad2(d.getHours()) +
+            ':' +
+            pad2(d.getMinutes())
+          );
+        }
+
+        function fromDateTimeLocal(str) {
+          const parts = (str || '').split('T');
+          if (parts.length !== 2) return Date.now();
+          const ymd = parts[0].split('-').map(Number);
+          const hm = parts[1].split(':').map(Number);
+          return new Date(ymd[0], ymd[1] - 1, ymd[2], hm[0], hm[1], 0, 0).getTime();
+        }
+
+        function formatTime(ts) {
+          return new Date(ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatShortDateTime(ts) {
+          return new Date(ts).toLocaleString('fr-FR', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+        }
+
+        function formatFutureTarget(ts, now) {
+          const t = new Date(ts);
+          const r = new Date(now);
+          const startR = new Date(r.getFullYear(), r.getMonth(), r.getDate()).getTime();
+          const startT = new Date(t.getFullYear(), t.getMonth(), t.getDate()).getTime();
+          const diff = Math.round((startT - startR) / 86400000);
+          const timeStr = formatTime(ts);
+          if (diff === 0) return "Aujourd'hui à " + timeStr;
+          if (diff === 1) return 'Demain à ' + timeStr;
+          if (diff === -1) return 'Hier à ' + timeStr;
+          return (
+            t.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) +
+            ' à ' +
+            timeStr
+          );
+        }
+
+        /** Coupure soirée à 06h00 du matin */
+        function getSoireeDayKey(ts) {
+          const d = new Date(ts - 6 * 3600000);
+          return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        }
+
+        function formatSoireeLabel(dayKey) {
+          const p = dayKey.split('-').map(Number);
+          const date = new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+          const s = date.toLocaleDateString('fr-FR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+          });
+          return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+
+        function getWeekKeyFromDayKey(dayKey) {
+          const p = dayKey.split('-').map(Number);
+          const d = new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+          const dow = (d.getDay() + 6) % 7;
+          d.setDate(d.getDate() - dow);
+          return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        }
+
+        function formatWeekLabel(weekKey) {
+          const p = weekKey.split('-').map(Number);
+          const d = new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+          return 'Sem. ' + d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+        }
+
+        function fmtNum(n, dec) {
+          return Number(n).toFixed(dec).replace('.', ',');
+        }
+
+        function esc(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function computeDailySummaries(drinks, meals, dailyPeakMap) {
+          const map = new Map();
+          function ensure(k) {
+            if (!map.has(k)) map.set(k, { drinks: [], meals: [] });
+            return map.get(k);
+          }
+          drinks.forEach(function (d) {
+            ensure(getSoireeDayKey(d.timestamp)).drinks.push(d);
+          });
+          meals.forEach(function (m) {
+            ensure(getSoireeDayKey(m.timestamp)).meals.push(m);
+          });
+
+          return Array.from(map.entries())
+            .sort(function (a, b) {
+              return b[0].localeCompare(a[0]);
+            })
+            .map(function (entry) {
+              const dk = entry[0];
+              const data = entry[1];
+              let totalG = 0;
+              data.drinks.forEach(function (d) {
+                totalG += d.pureAlcoholGrams;
+              });
+              return {
+                dayKey: dk,
+                label: formatSoireeLabel(dk),
+                totalGrams: totalG,
+                standardDrinks: calculateStandardDrinks(totalG),
+                peakBac: dailyPeakMap.get(dk) || 0,
+                drinks: data.drinks.slice().sort(function (a, b) {
+                  return b.timestamp - a.timestamp;
+                }),
+                meals: data.meals.slice().sort(function (a, b) {
+                  return b.timestamp - a.timestamp;
+                }),
+              };
+            });
+        }
+
+        function computeWeeklyStats(drinks, now) {
+          const currentDk = getSoireeDayKey(now);
+          const currentWk = getWeekKeyFromDayKey(currentDk);
+          const cp = currentDk.split('-').map(Number);
+          const currentDate = new Date(cp[0], cp[1] - 1, cp[2], 12, 0, 0);
+          const elapsedDays = ((currentDate.getDay() + 6) % 7) + 1;
+
+          const wp = currentWk.split('-').map(Number);
+          const mondayCur = new Date(wp[0], wp[1] - 1, wp[2], 12, 0, 0);
+          const weekKeys = [];
+          const buckets = new Map();
+
+          for (let off = 5; off >= 0; off--) {
+            const dt = new Date(mondayCur);
+            dt.setDate(mondayCur.getDate() - off * 7);
+            const wk = dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+            weekKeys.push(wk);
+            buckets.set(wk, { totalGrams: 0, days: new Set() });
+          }
+
+          drinks.forEach(function (d) {
+            const dk = getSoireeDayKey(d.timestamp);
+            const wk = getWeekKeyFromDayKey(dk);
+            const b = buckets.get(wk);
+            if (b && d.pureAlcoholGrams > 0) {
+              b.totalGrams += d.pureAlcoholGrams;
+              b.days.add(dk);
+            }
+          });
+
+          return weekKeys.map(function (wk) {
+            const b = buckets.get(wk);
+            const isCur = wk === currentWk;
+            const tracked = isCur ? elapsedDays : 7;
+            return {
+              weekKey: wk,
+              label: formatWeekLabel(wk),
+              standardDrinks: Number(calculateStandardDrinks(b.totalGrams).toFixed(1)),
+              totalGrams: b.totalGrams,
+              alcoholFreeDays: Math.max(0, tracked - b.days.size),
+              totalTrackedDays: tracked,
+              isCurrentWeek: isCur,
+            };
+          });
+        }
+
+        // =====================================================================
+        // DONNÉES PRÉDÉFINIES & STOCKAGE LOCALSTORAGE
+        // =====================================================================
+
+        const DRINK_PRESETS = [
+          { id: 'beer-25', name: 'Bière (demi)', emoji: '🍺', cl: 25, abv: 5 },
+          { id: 'beer-33', name: 'Bière (33 cl)', emoji: '🍺', cl: 33, abv: 5 },
+          { id: 'beer-50', name: 'Bière (pinte)', emoji: '🍻', cl: 50, abv: 5 },
+          { id: 'beer-strong', name: 'Bière forte', emoji: '🍺', cl: 33, abv: 8 },
+          { id: 'wine', name: 'Vin', emoji: '🍷', cl: 12, abv: 12.5 },
+          { id: 'champagne', name: 'Champagne', emoji: '🥂', cl: 12, abv: 12 },
+          { id: 'cocktail', name: 'Cocktail', emoji: '🍸', cl: 15, abv: 15 },
+          { id: 'aperitif', name: 'Apéritif / Spritz', emoji: '🍹', cl: 12, abv: 14 },
+          { id: 'spirits', name: 'Spiritueux / Shot', emoji: '🥃', cl: 4, abv: 40 },
+          { id: 'digestif', name: 'Digestif', emoji: '🥃', cl: 4, abv: 40 },
+          { id: 'cider', name: 'Cidre', emoji: '🍏', cl: 25, abv: 4.5 },
+        ];
+
+        const STORAGE_KEYS = {
+          profile: 'ethylocalc_profile_v1',
+          drinks: 'ethylocalc_drinks_v1',
+          meals: 'ethylocalc_meals_v1',
+          onboarding: 'ethylocalc_onboarding_v1',
+        };
+
+        const DEFAULT_PROFILE = {
+          sex: 'male',
+          age: 30,
+          weightKg: 75,
+          heightCm: 175,
+          eliminationRate: 0.15,
+        };
+
+        function loadJson(key, fallback) {
+          try {
+            const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        }
+
+        function saveJson(key, val) {
+          try {
+            localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+
+        // =====================================================================
+        // ÉTAT DE L'APPLICATION
+        // =====================================================================
+
+        const state = {
+          tab: 'dashboard',
+          profile: Object.assign({}, DEFAULT_PROFILE, loadJson(STORAGE_KEYS.profile, {})),
+          drinks: loadJson(STORAGE_KEYS.drinks, []),
+          meals: loadJson(STORAGE_KEYS.meals, []),
+          onboardingOpen: !loadJson(STORAGE_KEYS.onboarding, false),
+          onboardingStep: 'warning',
+          onboardingDraft: null,
+          chartWindow: 24,
+          now: Date.now(),
+          modal: null, // null | { kind: 'drink', ... } | { kind: 'meal', ... }
+          confirmClear: false,
+          profileSavedBanner: false,
+          profileDraft: null,
+          inspectedPoint: null,
+        };
+
+        state.onboardingDraft = Object.assign({}, state.profile);
+        state.profileDraft = Object.assign({}, state.profile);
+
+        // Actualisation automatique toutes les 30 s (sans couper une saisie en cours)
+        setInterval(function () {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (!state.modal && !state.onboardingOpen && activeTag !== 'INPUT') {
+            state.now = Date.now();
+            render();
+          }
+        }, 30000);
+
+        // =====================================================================
+        // RENDU DES GRAPHIQUES SVG
+        // =====================================================================
+
+        function renderGaugeHtml(summary) {
+          const bac = summary.currentBac;
+          const color = bac > 0.5 ? '#ef4444' : bac >= 0.2 ? '#f59e0b' : '#10b981';
+          const badgeBg =
+            bac > 0.5
+              ? 'rgba(239,68,68,0.15)'
+              : bac >= 0.2
+              ? 'rgba(245,158,11,0.15)'
+              : 'rgba(16,185,129,0.15)';
+          const badgeBorder =
+            bac > 0.5
+              ? 'rgba(239,68,68,0.35)'
+              : bac >= 0.2
+              ? 'rgba(245,158,11,0.35)'
+              : 'rgba(16,185,129,0.35)';
+          const statusText =
+            bac > 0.5
+              ? 'Au-dessus du seuil légal'
+              : bac >= 0.2
+              ? 'Attention (permis probatoire ≥ 0,2)'
+              : bac < 0.01
+              ? 'Sobre (estimation)'
+              : 'Sous 0,20 g/L';
+
+          const r = 84;
+          const circ = 2 * Math.PI * r;
+          const arcLen = circ * (240 / 360);
+          const progress = Math.min(1, Math.max(0, bac / 1.5));
+          const dashOffset = arcLen * (1 - progress);
+
+          let trendHtml = '';
+          if (summary.hasActiveSession) {
+            if (summary.isRising) {
+              trendHtml =
+                '<div class="xs" style="margin-top:8px;color:#fdba74;font-weight:700;">↗ En hausse (pic ' +
+                fmtNum(summary.activePeakBac, 2) +
+                ' g/L' +
+                (summary.activePeakTime ? ' à ' + formatTime(summary.activePeakTime) : '') +
+                ')</div>';
+            } else if (bac >= 0.005) {
+              trendHtml =
+                '<div class="xs" style="margin-top:8px;color:#cbd5e1;font-weight:600;">↘ En phase d’élimination</div>';
+            }
+          }
+
+          return (
+            '<div class="card gauge-wrap">' +
+            '  <div class="gauge-svg-box">' +
+            '    <svg viewBox="0 0 220 220" width="220" height="220" style="overflow:visible">' +
+            '      <circle cx="110" cy="110" r="' +
+            r +
+            '" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round" stroke-dasharray="' +
+            arcLen +
+            ' ' +
+            circ +
+            '" transform="rotate(150 110 110)" />' +
+            '      <circle cx="110" cy="110" r="' +
+            r +
+            '" fill="none" stroke="' +
+            color +
+            '" stroke-width="16" stroke-linecap="round" stroke-dasharray="' +
+            arcLen +
+            ' ' +
+            circ +
+            '" stroke-dashoffset="' +
+            dashOffset +
+            '" transform="rotate(150 110 110)" />' +
+            '    </svg>' +
+            '    <div class="gauge-center">' +
+            '      <span class="xs muted" style="text-transform:uppercase;letter-spacing:0.06em;font-weight:700">Taux estimé</span>' +
+            '      <div style="margin-top:4px;display:flex;align-items:baseline;gap:4px">' +
+            '        <span class="gauge-value" style="color:' +
+            color +
+            '">' +
+            fmtNum(bac, 2) +
+            '</span>' +
+            '        <span style="font-size:15px;font-weight:700;color:#94a3b8">g/L</span>' +
+            '      </div>' +
+            trendHtml +
+            '    </div>' +
+            '  </div>' +
+            '  <span class="status-pill" style="color:' +
+            color +
+            ';background:' +
+            badgeBg +
+            ';border-color:' +
+            badgeBorder +
+            '">' +
+            statusText +
+            '</span>' +
+            '</div>'
+          );
+        }
+
+        function renderEvolutionChartHtml(points, now, windowHours) {
+          const w = 360;
+          const h = 190;
+          const padL = 34;
+          const padR = 12;
+          const padT = 16;
+          const padB = 26;
+          const plotW = w - padL - padR;
+          const plotH = h - padT - padB;
+
+          const minTs = points.length ? points[0].timestamp : now - 3600000;
+          const maxTs = points.length ? points[points.length - 1].timestamp : now + 3600000;
+          const spanTs = Math.max(1, maxTs - minTs);
+
+          let maxBac = 0.6;
+          points.forEach(function (p) {
+            if (p.bac > maxBac) maxBac = p.bac;
+          });
+          const yMax = Math.ceil((maxBac + 0.1) * 10) / 10;
+
+          function xOf(ts) {
+            return padL + ((ts - minTs) / spanTs) * plotW;
+          }
+          function yOf(val) {
+            return padT + (1 - Math.min(1, Math.max(0, val / yMax))) * plotH;
+          }
+
+          let pastPath = '';
+          let futurePath = '';
+          points.forEach(function (p) {
+            const x = xOf(p.timestamp).toFixed(1);
+            const y = yOf(p.bac).toFixed(1);
+            if (p.timestamp <= now) {
+              pastPath += (pastPath ? ' L ' : 'M ') + x + ' ' + y;
+            }
+            if (p.timestamp >= now) {
+              futurePath += (futurePath ? ' L ' : 'M ') + x + ' ' + y;
+            }
+          });
+
+          // Raccord au point "now"
+          let nowVal = 0;
+          if (points.length) {
+            let closest = points[0];
+            let best = Infinity;
+            points.forEach(function (p) {
+              const d = Math.abs(p.timestamp - now);
+              if (d < best) {
+                best = d;
+                closest = p;
+              }
+            });
+            nowVal = closest.bac;
+          }
+          const nowX = xOf(now).toFixed(1);
+          const nowY = yOf(nowVal).toFixed(1);
+          if (pastPath) pastPath += ' L ' + nowX + ' ' + nowY;
+          if (futurePath) futurePath = 'M ' + nowX + ' ' + nowY + ' ' + futurePath.replace(/^M /, 'L ');
+
+          // Graduations Y
+          const yTicks = [0, yMax / 2, yMax];
+          let gridHtml = '';
+          yTicks.forEach(function (val) {
+            const y = yOf(val).toFixed(1);
+            gridHtml +=
+              '<line x1="' +
+              padL +
+              '" y1="' +
+              y +
+              '" x2="' +
+              (w - padR) +
+              '" y2="' +
+              y +
+              '" stroke="#1e293b" stroke-dasharray="3 3" />' +
+              '<text x="' +
+              (padL - 5) +
+              '" y="' +
+              (Number(y) + 3) +
+              '" text-anchor="end" fill="#94a3b8" font-size="9.5">' +
+              val.toFixed(1) +
+              '</text>';
+          });
+
+          // Graduations X (5 repères)
+          let xTicksHtml = '';
+          for (let i = 0; i <= 4; i++) {
+            const ts = minTs + (spanTs * i) / 4;
+            const x = xOf(ts).toFixed(1);
+            const lbl =
+              windowHours >= 48
+                ? new Date(ts).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' }) +
+                  ' ' +
+                  formatTime(ts)
+                : formatTime(ts);
+            xTicksHtml +=
+              '<text x="' +
+              x +
+              '" y="' +
+              (h - 6) +
+              '" text-anchor="' +
+              (i === 0 ? 'start' : i === 4 ? 'end' : 'middle') +
+              '" fill="#94a3b8" font-size="9">' +
+              lbl +
+              '</text>';
+          }
+
+          const y02 = yOf(0.2).toFixed(1);
+          const y05 = yOf(0.5).toFixed(1);
+
+          let inspectedHtml = '';
+          if (state.inspectedPoint) {
+            const ix = xOf(state.inspectedPoint.timestamp).toFixed(1);
+            const iy = yOf(state.inspectedPoint.bac).toFixed(1);
+            inspectedHtml =
+              '<line x1="' +
+              ix +
+              '" y1="' +
+              padT +
+              '" x2="' +
+              ix +
+              '" y2="' +
+              (padT + plotH) +
+              '" stroke="#94a3b8" stroke-dasharray="2 2" />' +
+              '<circle cx="' +
+              ix +
+              '" cy="' +
+              iy +
+              '" r="4.5" fill="#ffffff" stroke="#10b981" stroke-width="2" />';
+          }
+
+          const windowBtns = [12, 24, 48, 72]
+            .map(function (hrs) {
+              return (
+                '<button type="button" data-window="' +
+                hrs +
+                '" class="' +
+                (windowHours === hrs ? 'active' : '') +
+                '">' +
+                hrs +
+                'h</button>'
+              );
+            })
+            .join('');
+
+          return (
+            '<div class="card">' +
+            '  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
+            '    <div>' +
+            '      <h3>Évolution & projection</h3>' +
+            '      <p class="xs muted">Touchez la courbe pour lire une heure précise</p>' +
+            '    </div>' +
+            '    <div class="segmented">' +
+            windowBtns +
+            '</div>' +
+            '  </div>' +
+            (state.inspectedPoint
+              ? '<div class="xs" style="margin-bottom:6px;padding:6px 10px;border-radius:10px;background:#020617;border:1px solid #334155;display:flex;justify-content:space-between">' +
+                '<span>' +
+                formatShortDateTime(state.inspectedPoint.timestamp) +
+                '</span><strong style="color:#fff">' +
+                fmtNum(state.inspectedPoint.bac, 2) +
+                ' g/L</strong></div>'
+              : '') +
+            '  <svg id="evolution-svg" viewBox="0 0 ' +
+            w +
+            ' ' +
+            h +
+            '" style="width:100%;height:auto;display:block;touch-action:pan-y">' +
+            gridHtml +
+            xTicksHtml +
+            '    <line x1="' +
+            padL +
+            '" y1="' +
+            y02 +
+            '" x2="' +
+            (w - padR) +
+            '" y2="' +
+            y02 +
+            '" stroke="#f59e0b" stroke-dasharray="4 4" stroke-opacity="0.75" />' +
+            '    <line x1="' +
+            padL +
+            '" y1="' +
+            y05 +
+            '" x2="' +
+            (w - padR) +
+            '" y2="' +
+            y05 +
+            '" stroke="#ef4444" stroke-dasharray="4 4" stroke-opacity="0.85" />' +
+            '    <line x1="' +
+            nowX +
+            '" y1="' +
+            padT +
+            '" x2="' +
+            nowX +
+            '" y2="' +
+            (padT + plotH) +
+            '" stroke="#38bdf8" stroke-width="1.5" />' +
+            '    <text x="' +
+            (Number(nowX) + 4) +
+            '" y="' +
+            (padT + 10) +
+            '" fill="#38bdf8" font-size="9.5" font-weight="700">Maint.</text>' +
+            (pastPath
+              ? '<path d="' + pastPath + '" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" />'
+              : '') +
+            (futurePath
+              ? '<path d="' +
+                futurePath +
+                '" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-dasharray="5 5" stroke-linecap="round" />'
+              : '') +
+            inspectedHtml +
+            '  </svg>' +
+            '  <div class="xs muted" style="display:flex;justify-content:center;gap:14px;margin-top:8px;flex-wrap:wrap">' +
+            '    <span><span style="color:#10b981">━━</span> Passé</span>' +
+            '    <span><span style="color:#38bdf8">┅┅</span> Projection</span>' +
+            '    <span><span style="color:#f59e0b">┈</span> 0,20 g/L</span>' +
+            '    <span><span style="color:#ef4444">┈</span> 0,50 g/L</span>' +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderWeeklyBarsSvg(weeklyStats) {
+          const w = 360;
+          const h = 175;
+          const padL = 28;
+          const padR = 10;
+          const padT = 18;
+          const padB = 28;
+          const plotW = w - padL - padR;
+          const plotH = h - padT - padB;
+
+          let maxVal = 12;
+          weeklyStats.forEach(function (wk) {
+            if (wk.standardDrinks > maxVal) maxVal = wk.standardDrinks + 2;
+          });
+          const yMax = Math.ceil(maxVal / 2) * 2;
+          const yRef10 = padT + (1 - 10 / yMax) * plotH;
+
+          const slotW = plotW / weeklyStats.length;
+          const barW = Math.min(34, slotW * 0.56);
+
+          let barsHtml = '';
+          weeklyStats.forEach(function (wk, idx) {
+            const barH = (wk.standardDrinks / yMax) * plotH;
+            const x = padL + idx * slotW + (slotW - barW) / 2;
+            const y = padT + plotH - barH;
+            const color = wk.standardDrinks > 10 ? '#f59e0b' : '#10b981';
+
+            barsHtml +=
+              '<rect x="' +
+              x.toFixed(1) +
+              '" y="' +
+              y.toFixed(1) +
+              '" width="' +
+              barW.toFixed(1) +
+              '" height="' +
+              Math.max(2, barH).toFixed(1) +
+              '" rx="6" fill="' +
+              color +
+              '" />' +
+              '<text x="' +
+              (x + barW / 2).toFixed(1) +
+              '" y="' +
+              (y - 4).toFixed(1) +
+              '" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700">' +
+              fmtNum(wk.standardDrinks, 1) +
+              '</text>' +
+              '<text x="' +
+              (x + barW / 2).toFixed(1) +
+              '" y="' +
+              (h - 7) +
+              '" text-anchor="middle" fill="#94a3b8" font-size="9">' +
+              wk.label.replace('Sem. ', '') +
+              '</text>';
+          });
+
+          return (
+            '<svg viewBox="0 0 ' +
+            w +
+            ' ' +
+            h +
+            '" style="width:100%;height:auto;display:block">' +
+            '  <line x1="' +
+            padL +
+            '" y1="' +
+            (padT + plotH) +
+            '" x2="' +
+            (w - padR) +
+            '" y2="' +
+            (padT + plotH) +
+            '" stroke="#334155" />' +
+            '  <line x1="' +
+            padL +
+            '" y1="' +
+            yRef10.toFixed(1) +
+            '" x2="' +
+            (w - padR) +
+            '" y2="' +
+            yRef10.toFixed(1) +
+            '" stroke="#f59e0b" stroke-dasharray="4 4" />' +
+            '  <text x="' +
+            (padL - 4) +
+            '" y="' +
+            (yRef10 + 3).toFixed(1) +
+            '" text-anchor="end" fill="#f59e0b" font-size="9">10</text>' +
+            barsHtml +
+            '</svg>'
+          );
+        }
+
+        // =====================================================================
+        // RENDU DES ÉCRANS ET MODALES
+        // =====================================================================
+
+        function renderBannersHtml(summary) {
+          let html =
+            '<div class="disclaimer-strip">' +
+            '  <span>ℹ️</span>' +
+            '  <span>Estimations théoriques uniquement — ne jamais utiliser pour décider de conduire.</span>' +
+            '</div>';
+
+          if (summary.currentBac > DANGER_HEALTH_LIMIT || summary.willExceed20) {
+            html +=
+              '<div class="alert-danger">' +
+              '  <p style="font-size:13px;font-weight:800;color:#fca5a5;margin-bottom:4px">⚠️ RISQUE SANITAIRE GRAVE (&gt; 2,00 g/L)</p>' +
+              '  <p class="small" style="line-height:1.4;margin-bottom:10px">Danger de coma éthylique ou de détresse respiratoire. Ne reste pas seul(e) et mets-toi en sécurité.</p>' +
+              '  <div style="display:flex;gap:8px;flex-wrap:wrap">' +
+              '    <a href="tel:15" class="btn btn-danger btn-sm">📞 Appeler le 15</a>' +
+              '    <a href="tel:112" class="btn btn-ghost btn-sm" style="border-color:rgba(248,113,113,0.5)">📞 112 (Urgences)</a>' +
+              '  </div>' +
+              '</div>';
+          }
+
+          if (summary.currentBac > LEGAL_LIMIT_GENERAL || summary.willExceed05) {
+            const msg =
+              summary.currentBac <= LEGAL_LIMIT_GENERAL
+                ? 'Le taux estimé va dépasser 0,50 g/L avec l’alcool déjà consommé. '
+                : 'Le seuil légal de 0,50 g/L est dépassé. ';
+            html +=
+              '<div class="alert-warning">' +
+              '  <p style="font-size:14px;font-weight:800;color:#fdba74;margin-bottom:3px">🚗 Ne prends pas le volant</p>' +
+              '  <p class="small" style="line-height:1.4">' +
+              msg +
+              'Appelle un proche pour rentrer, prends un taxi/VTC ou dors sur place.</p>' +
+              '</div>';
+          }
+
+          return html;
+        }
+
+        function renderDashboardHtml(analysis) {
+          const s = analysis.summary;
+          return (
+            renderGaugeHtml(s) +
+            '<div class="action-grid">' +
+            '  <button type="button" data-action="open-drink" class="btn btn-primary">＋ Boisson</button>' +
+            '  <button type="button" data-action="open-meal" class="btn btn-secondary">🍽️ Repas</button>' +
+            '</div>' +
+            '<section class="card">' +
+            '  <h2 style="margin-bottom:10px;font-size:15px">⏱️ Prochaines échéances estimées</h2>' +
+            '  <div class="grid-2">' +
+            '    <div class="inner-box">' +
+            '      <p class="xs muted">Pic estimé</p>' +
+            '      <p style="font-size:15px;font-weight:800;margin-top:3px">' +
+            (s.hasActiveSession ? fmtNum(s.activePeakBac, 2) + ' g/L' : '0,00 g/L') +
+            '</p>' +
+            '      <p class="xs muted" style="margin-top:2px">' +
+            (s.activePeakTime ? 'à ' + formatTime(s.activePeakTime) : '—') +
+            '</p>' +
+            '    </div>' +
+            '    <div class="inner-box">' +
+            '      <p class="xs muted">Retour à 0,00 g/L</p>' +
+            '      <p style="font-size:14px;font-weight:800;color:#34d399;margin-top:4px">' +
+            (s.timeToZero ? formatFutureTarget(s.timeToZero, state.now) : 'Déjà à 0,00') +
+            '</p>' +
+            '    </div>' +
+            '    <div class="inner-box">' +
+            '      <p class="xs muted">Sous 0,50 g/L (légal)</p>' +
+            '      <p style="font-size:14px;font-weight:800;margin-top:4px;color:' +
+            (s.timeBelow05 ? '#fca5a5' : '#34d399') +
+            '">' +
+            (s.timeBelow05 ? formatFutureTarget(s.timeBelow05, state.now) : 'Sous le seuil') +
+            '</p>' +
+            '    </div>' +
+            '    <div class="inner-box">' +
+            '      <p class="xs muted">Sous 0,20 g/L (probatoire)</p>' +
+            '      <p style="font-size:14px;font-weight:800;margin-top:4px;color:' +
+            (s.timeBelow02 ? '#fcd34d' : '#34d399') +
+            '">' +
+            (s.timeBelow02 ? formatFutureTarget(s.timeBelow02, state.now) : 'Sous le seuil') +
+            '</p>' +
+            '    </div>' +
+            '  </div>' +
+            '</section>' +
+            renderEvolutionChartHtml(analysis.chartPoints, state.now, state.chartWindow)
+          );
+        }
+
+        function renderHistoryHtml(days) {
+          if (days.length === 0) {
+            return (
+              '<div class="card" style="text-align:center;padding:40px 20px">' +
+              '  <div style="font-size:34px;margin-bottom:8px">📅</div>' +
+              '  <h2>Aucune entrée enregistrée</h2>' +
+              '  <p class="small muted" style="margin-top:6px">Appuyez sur « ＋ Boisson » ou « Repas » depuis l’accueil.</p>' +
+              '</div>'
+            );
+          }
+
+          let html =
+            '<div style="padding:0 2px">' +
+            '  <h2>Historique par soirée / jour</h2>' +
+            '  <p class="xs muted" style="margin-top:3px">Les verres pris jusqu’à 06h00 restent regroupés avec la soirée.</p>' +
+            '</div>';
+
+          days.forEach(function (day) {
+            const items = [];
+            day.drinks.forEach(function (d) {
+              items.push({ kind: 'drink', ts: d.timestamp, item: d });
+            });
+            day.meals.forEach(function (m) {
+              items.push({ kind: 'meal', ts: m.timestamp, item: m });
+            });
+            items.sort(function (a, b) {
+              return b.ts - a.ts;
+            });
+
+            const peakColor =
+              day.peakBac > 0.5 ? '#fca5a5' : day.peakBac >= 0.2 ? '#fcd34d' : '#34d399';
+
+            let itemsHtml = '';
+            items.forEach(function (entry) {
+              if (entry.kind === 'drink') {
+                const d = entry.item;
+                itemsHtml +=
+                  '<div class="inner-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+                  '  <div style="min-width:0">' +
+                  '    <p style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🍷 ' +
+                  esc(d.name) +
+                  '</p>' +
+                  '    <p class="xs muted" style="margin-top:2px">' +
+                  formatTime(d.timestamp) +
+                  ' • ' +
+                  d.volumeCl +
+                  ' cl (' +
+                  d.abv +
+                  ' %) • ' +
+                  fmtNum(d.pureAlcoholGrams, 1) +
+                  ' g</p>' +
+                  '  </div>' +
+                  '  <div style="display:flex;gap:6px;flex-shrink:0">' +
+                  '    <button type="button" data-action="edit-drink" data-id="' +
+                  esc(d.id) +
+                  '" class="btn btn-ghost btn-sm" aria-label="Modifier">✏️</button>' +
+                  '    <button type="button" data-action="delete-drink" data-id="' +
+                  esc(d.id) +
+                  '" class="btn btn-danger-outline btn-sm" aria-label="Supprimer">🗑️</button>' +
+                  '  </div>' +
+                  '</div>';
+              } else {
+                const m = entry.item;
+                const mCfg = MEAL_PHARMACOKINETICS[m.type] || MEAL_PHARMACOKINETICS.full;
+                itemsHtml +=
+                  '<div class="inner-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+                  '  <div style="min-width:0">' +
+                  '    <p style="font-size:14px;font-weight:700">' +
+                  mCfg.emoji +
+                  ' ' +
+                  esc(mCfg.label) +
+                  '</p>' +
+                  '    <p class="xs muted" style="margin-top:2px">' +
+                  formatTime(m.timestamp) +
+                  '</p>' +
+                  '  </div>' +
+                  '  <div style="display:flex;gap:6px;flex-shrink:0">' +
+                  '    <button type="button" data-action="edit-meal" data-id="' +
+                  esc(m.id) +
+                  '" class="btn btn-ghost btn-sm" aria-label="Modifier">✏️</button>' +
+                  '    <button type="button" data-action="delete-meal" data-id="' +
+                  esc(m.id) +
+                  '" class="btn btn-danger-outline btn-sm" aria-label="Supprimer">🗑️</button>' +
+                  '  </div>' +
+                  '</div>';
+              }
+            });
+
+            html +=
+              '<section class="card">' +
+              '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #1e293b">' +
+              '    <h3>' +
+              esc(day.label) +
+              '</h3>' +
+              '    <span class="xs" style="font-weight:800;color:' +
+              peakColor +
+              '">Pic : ' +
+              fmtNum(day.peakBac, 2) +
+              ' g/L</span>' +
+              '  </div>' +
+              '  <div class="grid-2" style="margin-bottom:10px">' +
+              '    <div class="inner-box"><p class="xs muted">Alcool pur total</p><p style="font-size:15px;font-weight:800;margin-top:2px">' +
+              fmtNum(day.totalGrams, 1) +
+              ' g</p></div>' +
+              '    <div class="inner-box"><p class="xs muted">Verres standards</p><p style="font-size:15px;font-weight:800;color:#34d399;margin-top:2px">' +
+              fmtNum(day.standardDrinks, 1) +
+              '</p></div>' +
+              '  </div>' +
+              '  <div style="display:flex;flex-direction:column;gap:8px">' +
+              itemsHtml +
+              '  </div>' +
+              '</section>';
+          });
+
+          return html;
+        }
+
+        function renderStatsHtml(weeklyStats) {
+          const cur = weeklyStats[weeklyStats.length - 1];
+          let rows = '';
+          weeklyStats
+            .slice()
+            .reverse()
+            .forEach(function (w) {
+              rows +=
+                '<div class="inner-box" style="display:flex;justify-content:space-between;align-items:center">' +
+                '  <div>' +
+                '    <p class="small" style="font-weight:700">' +
+                esc(w.label) +
+                (w.isCurrentWeek ? ' (en cours)' : '') +
+                '</p>' +
+                '    <p class="xs muted">' +
+                w.alcoholFreeDays +
+                ' / ' +
+                w.totalTrackedDays +
+                ' jours sans alcool</p>' +
+                '  </div>' +
+                '  <div style="text-align:right">' +
+                '    <p class="small" style="font-weight:800;color:#34d399">' +
+                fmtNum(w.standardDrinks, 1) +
+                ' verres</p>' +
+                '    <p class="xs muted">' +
+                Math.round(w.totalGrams) +
+                ' g</p>' +
+                '  </div>' +
+                '</div>';
+            });
+
+          return (
+            '<div style="padding:0 2px">' +
+            '  <h2>Statistiques hebdomadaires</h2>' +
+            '  <p class="xs muted" style="margin-top:3px">Repères Santé publique France : max 10 verres/semaine et des jours sans alcool.</p>' +
+            '</div>' +
+            '<div class="grid-2">' +
+            '  <div class="card"><p class="xs muted">Cette semaine</p><p style="font-size:26px;font-weight:900;margin-top:4px">' +
+            fmtNum(cur.standardDrinks, 1) +
+            '</p><p class="xs muted">verres standards</p></div>' +
+            '  <div class="card"><p class="xs muted">Jours sans alcool</p><p style="font-size:26px;font-weight:900;margin-top:4px">' +
+            cur.alcoholFreeDays +
+            ' <span class="small muted">/ ' +
+            cur.totalTrackedDays +
+            ' j</span></p><p class="xs muted">depuis lundi</p></div>' +
+            '</div>' +
+            '<div class="card">' +
+            '  <h3 style="margin-bottom:4px">Verres standards par semaine</h3>' +
+            '  <p class="xs muted" style="margin-bottom:10px">Ligne orange : repère de 10 verres / semaine</p>' +
+            renderWeeklyBarsSvg(weeklyStats) +
+            '</div>' +
+            '<div class="card">' +
+            '  <h3 style="margin-bottom:10px">Détail des 6 dernières semaines</h3>' +
+            '  <div style="display:flex;flex-direction:column;gap:8px">' +
+            rows +
+            '  </div>' +
+            '</div>'
+          );
+        }
+
+        function renderProfileAboutHtml() {
+          const pd = state.profileDraft;
+          const wid = calculateWidmarkFactor(pd);
+
+          return (
+            '<form id="profile-form" class="card" style="display:flex;flex-direction:column;gap:12px">' +
+            '  <h2>Profil & Paramètres</h2>' +
+            '  <div class="grid-2">' +
+            '    <button type="button" data-profile-sex="male" class="choice-btn ' +
+            (pd.sex === 'male' ? 'active' : '') +
+            '" style="justify-content:center;font-weight:700">Homme</button>' +
+            '    <button type="button" data-profile-sex="female" class="choice-btn ' +
+            (pd.sex === 'female' ? 'active' : '') +
+            '" style="justify-content:center;font-weight:700">Femme</button>' +
+            '  </div>' +
+            '  <div class="grid-3">' +
+            '    <div><label class="field-label">Âge (ans)</label><input id="p-age" type="number" inputmode="numeric" min="18" max="110" value="' +
+            pd.age +
+            '" /></div>' +
+            '    <div><label class="field-label">Poids (kg)</label><input id="p-weight" type="number" inputmode="decimal" step="0.5" min="35" max="250" value="' +
+            pd.weightKg +
+            '" /></div>' +
+            '    <div><label class="field-label">Taille (cm)</label><input id="p-height" type="number" inputmode="numeric" min="120" max="230" value="' +
+            pd.heightCm +
+            '" /></div>' +
+            '  </div>' +
+            '  <div class="inner-box">' +
+            '    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
+            '      <span class="xs" style="font-weight:700">Élimination hépatique</span>' +
+            '      <span id="elim-rate-display" style="font-size:14px;font-weight:800;color:#34d399">' +
+            fmtNum(pd.eliminationRate, 2) +
+            ' g/L/h</span>' +
+            '    </div>' +
+            '    <input id="p-elim" type="range" min="0.10" max="0.20" step="0.01" value="' +
+            pd.eliminationRate +
+            '" style="width:100%;accent-color:#10b981" />' +
+            '    <div class="xs muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>0,10 (lent)</span><span>0,15 (moyen)</span><span>0,20 (rapide)</span></div>' +
+            '  </div>' +
+            '  <div class="grid-2">' +
+            '    <div class="inner-box"><p class="xs muted">Eau corporelle (Watson)</p><p id="preview-tbw" style="font-size:14px;font-weight:800;margin-top:3px">' +
+            fmtNum(wid.tbw, 1) +
+            ' L</p></div>' +
+            '    <div class="inner-box"><p class="xs muted">Facteur Widmark (r)</p><p id="preview-r" style="font-size:14px;font-weight:800;margin-top:3px">' +
+            fmtNum(wid.widmarkR, 3) +
+            ' L/kg</p></div>' +
+            '  </div>' +
+            '  <button type="submit" class="btn btn-primary">' +
+            (state.profileSavedBanner ? '✔ Profil enregistré !' : 'Enregistrer le profil') +
+            '</button>' +
+            '</form>' +
+            '<section class="card" style="display:flex;flex-direction:column;gap:10px">' +
+            '  <h2>📘 À propos & Formules</h2>' +
+            '  <div class="inner-box">' +
+            '    <p class="small" style="font-weight:700;margin-bottom:4px">1. Alcool pur & verres standards</p>' +
+            '    <p class="mono-box">Alcool (g) = Volume (ml) × Degré (%) × 0,789 / 100</p>' +
+            '    <p class="xs muted" style="margin-top:4px">1 verre standard en France = 10 g d’alcool pur.</p>' +
+            '  </div>' +
+            '  <div class="inner-box">' +
+            '    <p class="small" style="font-weight:700;margin-bottom:4px">2. Eau corporelle totale (Watson)</p>' +
+            '    <p class="mono-box">Homme : TBW = 2,447 − 0,09516×âge + 0,1074×taille(cm) + 0,3362×poids(kg)</p>' +
+            '    <p class="mono-box">Femme : TBW = −2,097 + 0,1069×taille(cm) + 0,2466×poids(kg)</p>' +
+            '  </div>' +
+            '  <div class="inner-box">' +
+            '    <p class="small" style="font-weight:700;margin-bottom:4px">3. Diffusion de Widmark & absorption</p>' +
+            '    <p class="mono-box">Vd (L) = TBW / f_eau_sang (0,823 H / 0,839 F) • r = Vd / poids(kg)</p>' +
+            '    <p class="xs muted" style="margin-top:4px">L’absorption est modélisée de façon progressive (loi d’Erlang-2 selon le repas) et combinée à une élimination linéaire réglable.</p>' +
+            '  </div>' +
+            '</section>' +
+            '<section class="card" style="border-color:rgba(56,189,248,0.35);background:rgba(8,47,73,0.28);display:flex;flex-direction:column;gap:10px">' +
+            '  <h3>📞 Besoin d’écoute ou d’aide ?</h3>' +
+            '  <p class="small" style="color:#e2e8f0"><strong>Alcool Info Service</strong> : 7j/7 de 8h à 2h, appel anonyme et non surtaxé.</p>' +
+            '  <div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '    <a href="tel:0980980930" class="btn btn-sky btn-sm">📞 0 980 980 930</a>' +
+            '    <a href="https://www.alcool-info-service.fr" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">🌐 alcool-info-service.fr</a>' +
+            '  </div>' +
+            '</section>' +
+            '<button type="button" data-action="review-disclaimer" class="btn btn-ghost">Revoir l’avertissement initial</button>' +
+            (!state.confirmClear
+              ? '<button type="button" data-action="ask-clear" class="btn btn-danger-outline">Effacer tout l’historique local</button>'
+              : '<div class="grid-2"><button type="button" data-action="confirm-clear" class="btn btn-danger">Confirmer</button><button type="button" data-action="cancel-clear" class="btn btn-ghost">Annuler</button></div>')
+          );
+        }
+
+        function renderOnboardingModal() {
+          if (!state.onboardingOpen) return '';
+          if (state.onboardingStep === 'warning') {
+            return (
+              '<div class="modal-backdrop">' +
+              '  <div class="modal-sheet" style="display:flex;flex-direction:column;gap:14px">' +
+              '    <h2>⚠️ Avertissement important</h2>' +
+              '    <div class="alert-warning" style="font-size:13px;line-height:1.45">' +
+              '      <p style="font-weight:800;color:#fcd34d;margin-bottom:6px">Estimations théoriques uniquement.</p>' +
+              '      <p style="margin-bottom:6px">La réalité varie selon chaque personne (métabolisme, médicaments, fatigue, hydratation, foie...).</p>' +
+              '      <p style="font-weight:800;color:#fca5a5">Ne vous servez JAMAIS de cette application pour décider si vous pouvez conduire.</p>' +
+              '    </div>' +
+              '    <div class="inner-box small" style="display:flex;flex-direction:column;gap:6px">' +
+              '      <p>🔒 <strong>100 % privé :</strong> vos données restent uniquement sur votre téléphone.</p>' +
+              '      <p>📞 <strong>Alcool Info Service :</strong> 0 980 980 930 • Urgences : <strong>15 / 112</strong></p>' +
+              '    </div>' +
+              '    <button type="button" data-action="onboard-next" class="btn btn-primary">J’ai compris, continuer</button>' +
+              '  </div>' +
+              '</div>'
+            );
+          }
+
+          const od = state.onboardingDraft;
+          return (
+            '<div class="modal-backdrop">' +
+            '  <form id="onboarding-profile-form" class="modal-sheet" style="display:flex;flex-direction:column;gap:14px">' +
+            '    <h2>👤 Votre profil</h2>' +
+            '    <p class="small muted">Enregistré une seule fois sur votre téléphone pour les calculs.</p>' +
+            '    <div class="grid-2">' +
+            '      <button type="button" data-onboard-sex="male" class="choice-btn ' +
+            (od.sex === 'male' ? 'active' : '') +
+            '" style="justify-content:center;font-weight:700">Homme</button>' +
+            '      <button type="button" data-onboard-sex="female" class="choice-btn ' +
+            (od.sex === 'female' ? 'active' : '') +
+            '" style="justify-content:center;font-weight:700">Femme</button>' +
+            '    </div>' +
+            '    <div class="grid-3">' +
+            '      <div><label class="field-label">Âge</label><input id="ob-age" type="number" inputmode="numeric" min="18" max="110" required value="' +
+            od.age +
+            '" /></div>' +
+            '      <div><label class="field-label">Poids (kg)</label><input id="ob-weight" type="number" inputmode="decimal" step="0.5" min="35" max="250" required value="' +
+            od.weightKg +
+            '" /></div>' +
+            '      <div><label class="field-label">Taille (cm)</label><input id="ob-height" type="number" inputmode="numeric" min="120" max="230" required value="' +
+            od.heightCm +
+            '" /></div>' +
+            '    </div>' +
+            '    <button type="submit" class="btn btn-primary">Enregistrer et démarrer</button>' +
+            '  </form>' +
+            '</div>'
+          );
+        }
+
+        function renderDrinkModal() {
+          const m = state.modal;
+          if (!m || m.kind !== 'drink') return '';
+
+          const presetsHtml = DRINK_PRESETS.map(function (p) {
+            const active = !m.isCustom && m.presetId === p.id;
+            return (
+              '<button type="button" data-preset="' +
+              p.id +
+              '" class="choice-btn ' +
+              (active ? 'active' : '') +
+              '">' +
+              '  <span style="font-size:20px">' +
+              p.emoji +
+              '</span>' +
+              '  <div style="min-width:0">' +
+              '    <p class="xs" style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+              esc(p.name) +
+              '</p>' +
+              '    <p style="font-size:10.5px" class="muted">' +
+              p.cl +
+              ' cl • ' +
+              p.abv +
+              ' %</p>' +
+              '  </div>' +
+              '</button>'
+            );
+          }).join('');
+
+          const g = calculatePureAlcoholGrams(m.volumeCl, m.abv);
+          const std = calculateStandardDrinks(g);
+
+          return (
+            '<div class="modal-backdrop">' +
+            '  <form id="drink-form" class="modal-sheet" style="display:flex;flex-direction:column;gap:12px">' +
+            '    <div style="display:flex;justify-content:space-between;align-items:center">' +
+            '      <h2>' +
+            (m.editId ? 'Modifier la boisson' : 'Ajouter une boisson') +
+            '</h2>' +
+            '      <button type="button" data-action="close-modal" class="btn btn-ghost btn-sm">✕</button>' +
+            '    </div>' +
+            '    <div class="grid-2">' +
+            presetsHtml +
+            '      <button type="button" data-preset="custom" class="choice-btn ' +
+            (m.isCustom ? 'active-sky' : '') +
+            '">' +
+            '        <span style="font-size:18px">✨</span>' +
+            '        <div><p class="xs" style="font-weight:700">Personnalisée</p><p style="font-size:10.5px" class="muted">Nom, cl, %</p></div>' +
+            '      </button>' +
+            '    </div>' +
+            (m.isCustom
+              ? '<div><label class="field-label">Nom de la boisson</label><input id="d-name" type="text" required placeholder="Ex : Cocktail maison" value="' +
+                esc(m.name) +
+                '" /></div>'
+              : '') +
+            '    <div class="grid-2">' +
+            '      <div><label class="field-label">Volume (cl)</label><input id="d-vol" type="number" inputmode="decimal" step="0.5" min="0.5" max="300" required value="' +
+            m.volumeCl +
+            '" /></div>' +
+            '      <div><label class="field-label">Degré (% vol.)</label><input id="d-abv" type="number" inputmode="decimal" step="0.1" min="0.1" max="96" required value="' +
+            m.abv +
+            '" /></div>' +
+            '    </div>' +
+            '    <div><label class="field-label">Date et heure</label><input id="d-dt" type="datetime-local" required value="' +
+            m.dateTimeStr +
+            '" /></div>' +
+            '    <div class="inner-box" style="display:flex;justify-content:space-between;align-items:center">' +
+            '      <div><p class="xs muted">Alcool pur</p><p id="drink-preview-grams" style="font-size:16px;font-weight:800">' +
+            fmtNum(g, 1) +
+            ' g</p></div>' +
+            '      <div style="text-align:right"><p class="xs muted">Verres standards (10 g)</p><p id="drink-preview-std" style="font-size:16px;font-weight:800;color:#34d399">' +
+            fmtNum(std, 1) +
+            ' verre(s)</p></div>' +
+            '    </div>' +
+            '    <button type="submit" class="btn btn-primary">' +
+            (m.editId ? 'Enregistrer' : 'Ajouter cette boisson') +
+            '</button>' +
+            '  </form>' +
+            '</div>'
+          );
+        }
+
+        function renderMealModal() {
+          const m = state.modal;
+          if (!m || m.kind !== 'meal') return '';
+          const types = ['fasting', 'snack', 'full', 'fatty'];
+          const optionsHtml = types
+            .map(function (t) {
+              const cfg = MEAL_PHARMACOKINETICS[t];
+              return (
+                '<button type="button" data-meal-type="' +
+                t +
+                '" class="choice-btn ' +
+                (m.type === t ? 'active-sky' : '') +
+                '">' +
+                '  <span style="font-size:24px">' +
+                cfg.emoji +
+                '</span>' +
+                '  <div><p class="small" style="font-weight:800">' +
+                cfg.label +
+                '</p><p class="xs muted">' +
+                cfg.desc +
+                '</p></div>' +
+                '</button>'
+              );
+            })
+            .join('');
+
+          return (
+            '<div class="modal-backdrop">' +
+            '  <form id="meal-form" class="modal-sheet" style="display:flex;flex-direction:column;gap:12px">' +
+            '    <div style="display:flex;justify-content:space-between;align-items:center">' +
+            '      <h2>' +
+            (m.editId ? 'Modifier le repas' : 'Ajouter un repas') +
+            '</h2>' +
+            '      <button type="button" data-action="close-modal" class="btn btn-ghost btn-sm">✕</button>' +
+            '    </div>' +
+            '    <div style="display:flex;flex-direction:column;gap:8px">' +
+            optionsHtml +
+            '</div>' +
+            '    <div><label class="field-label">Date et heure du repas</label><input id="m-dt" type="datetime-local" required value="' +
+            m.dateTimeStr +
+            '" /></div>' +
+            '    <button type="submit" class="btn btn-sky">' +
+            (m.editId ? 'Enregistrer' : 'Valider le repas') +
+            '</button>' +
+            '  </form>' +
+            '</div>'
+          );
+        }
+
+        // =====================================================================
+        // RENDU PRINCIPAL & ÉVÉNEMENTS
+        // =====================================================================
+
+        function render() {
+          const analysis = analyzeAlcoholTimeline(
+            state.drinks,
+            state.meals,
+            state.profile,
+            state.now,
+            state.chartWindow
+          );
+          const days = computeDailySummaries(state.drinks, state.meals, analysis.dailyPeakMap);
+          const weekly = computeWeeklyStats(state.drinks, state.now);
+
+          let tabHtml = '';
+          if (state.tab === 'dashboard') tabHtml = renderDashboardHtml(analysis);
+          else if (state.tab === 'history') tabHtml = renderHistoryHtml(days);
+          else if (state.tab === 'stats') tabHtml = renderStatsHtml(weekly);
+          else tabHtml = renderProfileAboutHtml();
+
+          const root = document.getElementById('app');
+          root.innerHTML =
+            '<div class="app-shell">' +
+            '  <header class="header">' +
+            '    <div class="container header-row">' +
+            '      <div class="brand"><div class="brand-badge">📉</div><span>ÉthyloCalc</span></div>' +
+            '      <span class="local-pill">🔒 100 % local</span>' +
+            '    </div>' +
+            '  </header>' +
+            '  <main class="container main">' +
+            renderBannersHtml(analysis.summary) +
+            tabHtml +
+            '  </main>' +
+            '  <nav class="bottom-nav">' +
+            '    <div class="nav-grid">' +
+            '      <button type="button" data-tab="dashboard" class="nav-btn ' +
+            (state.tab === 'dashboard' ? 'active' : '') +
+            '"><span style="font-size:18px">⏱️</span><span>Taux</span></button>' +
+            '      <button type="button" data-tab="history" class="nav-btn ' +
+            (state.tab === 'history' ? 'active' : '') +
+            '"><span style="font-size:18px">📅</span><span>Historique</span></button>' +
+            '      <button type="button" data-tab="stats" class="nav-btn ' +
+            (state.tab === 'stats' ? 'active' : '') +
+            '"><span style="font-size:18px">📊</span><span>Stats</span></button>' +
+            '      <button type="button" data-tab="profile" class="nav-btn ' +
+            (state.tab === 'profile' ? 'active' : '') +
+            '"><span style="font-size:18px">👤</span><span>Profil</span></button>' +
+            '    </div>' +
+            '  </nav>' +
+            renderOnboardingModal() +
+            renderDrinkModal() +
+            renderMealModal() +
+            '</div>';
+
+          // Attacher l'inspection tactile sur le graphique si présent
+          const svg = document.getElementById('evolution-svg');
+          if (svg && analysis.chartPoints.length > 0) {
+            const handlePointInspect = function (clientX) {
+              const rect = svg.getBoundingClientRect();
+              const relX = ((clientX - rect.left) / rect.width) * 360;
+              const minTs = analysis.chartPoints[0].timestamp;
+              const maxTs = analysis.chartPoints[analysis.chartPoints.length - 1].timestamp;
+              const targetTs = minTs + Math.max(0, Math.min(1, (relX - 34) / 314)) * (maxTs - minTs);
+              let bestPt = analysis.chartPoints[0];
+              let bestDiff = Infinity;
+              analysis.chartPoints.forEach(function (pt) {
+                const diff = Math.abs(pt.timestamp - targetTs);
+                if (diff < bestDiff) {
+                  bestDiff = diff;
+                  bestPt = pt;
+                }
+              });
+              state.inspectedPoint = bestPt;
+              render();
+            };
+            svg.addEventListener('click', function (e) {
+              handlePointInspect(e.clientX);
+            });
+          }
+        }
+
+        const appEl = document.getElementById('app');
+
+        appEl.addEventListener('click', function (e) {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+
+          if (btn.dataset.tab) {
+            state.tab = btn.dataset.tab;
+            state.inspectedPoint = null;
+            if (state.tab === 'profile') state.profileDraft = Object.assign({}, state.profile);
+            render();
+            return;
+          }
+
+          if (btn.dataset.window) {
+            state.chartWindow = Number(btn.dataset.window);
+            state.inspectedPoint = null;
+            render();
+            return;
+          }
+
+          if (btn.dataset.onboardSex) {
+            state.onboardingDraft.sex = btn.dataset.onboardSex;
+            render();
+            return;
+          }
+
+          if (btn.dataset.profileSex) {
+            state.profileDraft.sex = btn.dataset.profileSex;
+            render();
+            return;
+          }
+
+          if (btn.dataset.preset) {
+            const pId = btn.dataset.preset;
+            if (pId === 'custom') {
+              state.modal.isCustom = true;
+              if (
+                DRINK_PRESETS.some(function (x) {
+                  return x.name === state.modal.name;
+                })
+              ) {
+                state.modal.name = '';
+              }
+            } else {
+              const found = DRINK_PRESETS.find(function (x) {
+                return x.id === pId;
+              });
+              if (found) {
+                state.modal.isCustom = false;
+                state.modal.presetId = found.id;
+                state.modal.name = found.name;
+                state.modal.volumeCl = String(found.cl);
+                state.modal.abv = String(found.abv);
+              }
+            }
+            render();
+            return;
+          }
+
+          if (btn.dataset.mealType) {
+            state.modal.type = btn.dataset.mealType;
+            render();
+            return;
+          }
+
+          const action = btn.dataset.action;
+          if (!action) return;
+
+          if (action === 'onboard-next') {
+            state.onboardingStep = 'profile';
+            render();
+          } else if (action === 'open-drink') {
+            state.modal = {
+              kind: 'drink',
+              editId: null,
+              isCustom: false,
+              presetId: DRINK_PRESETS[0].id,
+              name: DRINK_PRESETS[0].name,
+              volumeCl: String(DRINK_PRESETS[0].cl),
+              abv: String(DRINK_PRESETS[0].abv),
+              dateTimeStr: toDateTimeLocal(Date.now()),
+            };
+            render();
+          } else if (action === 'open-meal') {
+            state.modal = {
+              kind: 'meal',
+              editId: null,
+              type: 'full',
+              dateTimeStr: toDateTimeLocal(Date.now()),
+            };
+            render();
+          } else if (action === 'close-modal') {
+            state.modal = null;
+            render();
+          } else if (action === 'edit-drink') {
+            const d = state.drinks.find(function (x) {
+              return x.id === btn.dataset.id;
+            });
+            if (d) {
+              const presetMatch = DRINK_PRESETS.find(function (p) {
+                return p.name === d.name;
+              });
+              state.modal = {
+                kind: 'drink',
+                editId: d.id,
+                isCustom: !presetMatch,
+                presetId: presetMatch ? presetMatch.id : DRINK_PRESETS[0].id,
+                name: d.name,
+                volumeCl: String(d.volumeCl),
+                abv: String(d.abv),
+                dateTimeStr: toDateTimeLocal(d.timestamp),
+              };
+              render();
+            }
+          } else if (action === 'delete-drink') {
+            state.drinks = state.drinks.filter(function (x) {
+              return x.id !== btn.dataset.id;
+            });
+            saveJson(STORAGE_KEYS.drinks, state.drinks);
+            render();
+          } else if (action === 'edit-meal') {
+            const m = state.meals.find(function (x) {
+              return x.id === btn.dataset.id;
+            });
+            if (m) {
+              state.modal = {
+                kind: 'meal',
+                editId: m.id,
+                type: m.type,
+                dateTimeStr: toDateTimeLocal(m.timestamp),
+              };
+              render();
+            }
+          } else if (action === 'delete-meal') {
+            state.meals = state.meals.filter(function (x) {
+              return x.id !== btn.dataset.id;
+            });
+            saveJson(STORAGE_KEYS.meals, state.meals);
+            render();
+          } else if (action === 'review-disclaimer') {
+            state.onboardingStep = 'warning';
+            state.onboardingDraft = Object.assign({}, state.profile);
+            state.onboardingOpen = true;
+            render();
+          } else if (action === 'ask-clear') {
+            state.confirmClear = true;
+            render();
+          } else if (action === 'cancel-clear') {
+            state.confirmClear = false;
+            render();
+          } else if (action === 'confirm-clear') {
+            state.drinks = [];
+            state.meals = [];
+            state.confirmClear = false;
+            saveJson(STORAGE_KEYS.drinks, []);
+            saveJson(STORAGE_KEYS.meals, []);
+            render();
+          }
+        });
+
+        // Mise à jour en direct sans perte de focus pendant la frappe
+        appEl.addEventListener('input', function (e) {
+          const target = e.target;
+          if (!target || !target.id) return;
+
+          if (target.id === 'd-vol' || target.id === 'd-abv' || target.id === 'd-name' || target.id === 'd-dt') {
+            if (state.modal && state.modal.kind === 'drink') {
+              if (target.id === 'd-vol') state.modal.volumeCl = target.value;
+              if (target.id === 'd-abv') state.modal.abv = target.value;
+              if (target.id === 'd-name') state.modal.name = target.value;
+              if (target.id === 'd-dt') state.modal.dateTimeStr = target.value;
+
+              const g = calculatePureAlcoholGrams(state.modal.volumeCl, state.modal.abv);
+              const std = calculateStandardDrinks(g);
+              const gEl = document.getElementById('drink-preview-grams');
+              const sEl = document.getElementById('drink-preview-std');
+              if (gEl) gEl.textContent = fmtNum(g, 1) + ' g';
+              if (sEl) sEl.textContent = fmtNum(std, 1) + ' verre(s)';
+            }
+          }
+
+          if (target.id === 'p-age' || target.id === 'p-weight' || target.id === 'p-height' || target.id === 'p-elim') {
+            if (target.id === 'p-age') state.profileDraft.age = Number(target.value) || 30;
+            if (target.id === 'p-weight') state.profileDraft.weightKg = Number(target.value) || 70;
+            if (target.id === 'p-height') state.profileDraft.heightCm = Number(target.value) || 170;
+            if (target.id === 'p-elim') state.profileDraft.eliminationRate = Number(target.value) || 0.15;
+
+            const wid = calculateWidmarkFactor(state.profileDraft);
+            const eDisp = document.getElementById('elim-rate-display');
+            const tbwEl = document.getElementById('preview-tbw');
+            const rEl = document.getElementById('preview-r');
+            if (eDisp) eDisp.textContent = fmtNum(state.profileDraft.eliminationRate, 2) + ' g/L/h';
+            if (tbwEl) tbwEl.textContent = fmtNum(wid.tbw, 1) + ' L';
+            if (rEl) rEl.textContent = fmtNum(wid.widmarkR, 3) + ' L/kg';
+          }
+
+          if (target.id === 'ob-age') state.onboardingDraft.age = Number(target.value) || 30;
+          if (target.id === 'ob-weight') state.onboardingDraft.weightKg = Number(target.value) || 70;
+          if (target.id === 'ob-height') state.onboardingDraft.heightCm = Number(target.value) || 170;
+        });
+
+        appEl.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const form = e.target;
+          if (!form || !form.id) return;
+
+          if (form.id === 'onboarding-profile-form') {
+            state.profile = {
+              sex: state.onboardingDraft.sex,
+              age: Math.min(110, Math.max(18, Number(document.getElementById('ob-age').value) || 30)),
+              weightKg: Math.min(250, Math.max(35, Number(document.getElementById('ob-weight').value) || 70)),
+              heightCm: Math.min(230, Math.max(120, Number(document.getElementById('ob-height').value) || 170)),
+              eliminationRate: state.profile.eliminationRate || 0.15,
+            };
+            state.profileDraft = Object.assign({}, state.profile);
+            saveJson(STORAGE_KEYS.profile, state.profile);
+            saveJson(STORAGE_KEYS.onboarding, true);
+            state.onboardingOpen = false;
+            render();
+          } else if (form.id === 'profile-form') {
+            state.profile = {
+              sex: state.profileDraft.sex,
+              age: Math.min(110, Math.max(18, Number(document.getElementById('p-age').value) || 30)),
+              weightKg: Math.min(250, Math.max(35, Number(document.getElementById('p-weight').value) || 70)),
+              heightCm: Math.min(230, Math.max(120, Number(document.getElementById('p-height').value) || 170)),
+              eliminationRate: Number(document.getElementById('p-elim').value) || 0.15,
+            };
+            state.profileDraft = Object.assign({}, state.profile);
+            saveJson(STORAGE_KEYS.profile, state.profile);
+            state.profileSavedBanner = true;
+            render();
+            setTimeout(function () {
+              state.profileSavedBanner = false;
+              render();
+            }, 2200);
+          } else if (form.id === 'drink-form' && state.modal && state.modal.kind === 'drink') {
+            const vol = Math.max(0.5, Number(document.getElementById('d-vol').value) || 0);
+            const abv = Math.max(0.1, Math.min(96, Number(document.getElementById('d-abv').value) || 0));
+            const dtVal = document.getElementById('d-dt').value;
+            const nameInput = document.getElementById('d-name');
+            const name = nameInput ? nameInput.value.trim() || 'Boisson personnalisée' : state.modal.name;
+            const grams = calculatePureAlcoholGrams(vol, abv);
+
+            const entry = {
+              id: state.modal.editId || 'drk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              name: name,
+              volumeCl: vol,
+              abv: abv,
+              pureAlcoholGrams: Number(grams.toFixed(2)),
+              standardDrinks: Number(calculateStandardDrinks(grams).toFixed(2)),
+              timestamp: fromDateTimeLocal(dtVal),
+            };
+
+            if (state.modal.editId) {
+              state.drinks = state.drinks.map(function (d) {
+                return d.id === entry.id ? entry : d;
+              });
+            } else {
+              state.drinks.push(entry);
+            }
+            saveJson(STORAGE_KEYS.drinks, state.drinks);
+            state.modal = null;
+            state.now = Date.now();
+            render();
+          } else if (form.id === 'meal-form' && state.modal && state.modal.kind === 'meal') {
+            const dtVal = document.getElementById('m-dt').value;
+            const entry = {
+              id: state.modal.editId || 'meal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              type: state.modal.type,
+              timestamp: fromDateTimeLocal(dtVal),
+            };
+            if (state.modal.editId) {
+              state.meals = state.meals.map(function (m) {
+                return m.id === entry.id ? entry : m;
+              });
+            } else {
+              state.meals.push(entry);
+            }
+            saveJson(STORAGE_KEYS.meals, state.meals);
+            state.modal = null;
+            state.now = Date.now();
+            render();
+          }
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
